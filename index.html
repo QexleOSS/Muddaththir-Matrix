@@ -1,0 +1,1527 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="This page recounts the 19-based claims made for the Quran from the Tanzil text, claim by claim and convention by convention."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&amp;family=Geologica:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f2f3ef'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia' font-size='34' fill='%231f3bb3'%3E19%3C/text%3E%3C/svg%3E"
+    />
+    <title>Muddaththir Matrix</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f2f3ef;
+        --paper-2: #e3e7e2;
+        --paper-3: #fcfdfb;
+        --ink: #101820;
+        --ink-2: #2c3844;
+        --muted: #5d6873;
+        --rule: #c6ceca;
+        --rule-strong: #7a858c;
+        --accent: #1f3bb3;
+        --accent-2: #162a7d;
+        --hold: #101820;
+        --miss: #e7eae6;
+        --focus: #b3540a;
+        --sans: "Geologica", "Fira Sans", system-ui, sans-serif;
+        --serif: "EB Garamond", Georgia, serif;
+        --arabic:
+          "Noto Naskh Arabic", "Traditional Arabic", "Noto Sans Arabic", serif;
+      }
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --paper: #0b1015;
+        --paper-2: #131a21;
+        --paper-3: #1b242e;
+        --ink: #e9eef1;
+        --ink-2: #c2cdd4;
+        --muted: #93a1ab;
+        --rule: #2e3b44;
+        --rule-strong: #576671;
+        --accent: #8fa8ff;
+        --accent-2: #b3c4ff;
+        --hold: #e9eef1;
+        --miss: #1a232b;
+        --focus: #ffb15c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-optical-sizing: auto;
+        font-size: 16px;
+        line-height: 1.45;
+        min-height: 100vh;
+        min-height: 100svh;
+        text-rendering: optimizeLegibility;
+      }
+      ::selection {
+        background: var(--accent);
+        color: var(--paper-3);
+      }
+      :focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 3px;
+      }
+      code,
+      .mono {
+        font-family: var(--sans);
+        font-size: 0.95em;
+      }
+      .masthead,
+      main,
+      footer {
+        max-width: 1480px;
+        margin: 0 auto;
+      }
+      .masthead {
+        padding: 24px 32px 0;
+      }
+      .masthead-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--ink);
+        font-size: 12px;
+        color: var(--ink-2);
+        font-variant-numeric: tabular-nums;
+      }
+      .theme-toggle {
+        appearance: none;
+        border: 1px solid var(--ink);
+        border-radius: 0;
+        background: transparent;
+        color: var(--ink);
+        padding: 4px 14px;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+          background-color 150ms ease,
+          color 150ms ease;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .theme-toggle:hover {
+          background: var(--ink);
+          color: var(--paper);
+        }
+      }
+      .masthead-main {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.7fr);
+        gap: 56px;
+        align-items: start;
+        padding: 38px 0 28px;
+        border-bottom: 4px double var(--ink);
+      }
+      .title-lockup {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+      }
+      .logo {
+        width: 46px;
+        flex: 0 0 46px;
+        margin-top: 16px;
+        color: var(--accent);
+      }
+      .logo svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      h1 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(56px, 7.5vw, 112px);
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        line-height: 0.92;
+        text-wrap: balance;
+      }
+      h1 span {
+        display: block;
+      }
+      h1 .accent {
+        font-weight: 500;
+        color: var(--accent);
+        padding-inline-start: clamp(24px, 4vw, 64px);
+      }
+      .standfirst {
+        max-width: 58ch;
+        margin: 24px 0 0;
+        padding-inline-start: 18px;
+        border-inline-start: 1px solid var(--rule-strong);
+        color: var(--ink-2);
+        font-family: var(--serif);
+        font-size: clamp(19px, 1.8vw, 23px);
+        font-weight: 500;
+        line-height: 1.4;
+        text-wrap: pretty;
+      }
+      .anchor {
+        align-self: stretch;
+        margin: 12px 0 0;
+        padding-inline-start: 24px;
+        border-inline-start: 1px solid var(--rule-strong);
+      }
+      .anchor .arabic {
+        margin: 0;
+        font-family: var(--arabic);
+        font-size: clamp(34px, 3.6vw, 52px);
+        line-height: 1.6;
+        text-align: end;
+        direction: rtl;
+      }
+      .anchor figcaption {
+        margin-top: 10px;
+        font-family: var(--serif);
+        font-size: 18px;
+        color: var(--accent-2);
+        text-align: end;
+      }
+      .colophon {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .colophon > div {
+        padding-block: 14px;
+        padding-inline-end: 26px;
+        margin-inline-end: 26px;
+        border-inline-end: 1px solid var(--rule);
+      }
+      .colophon > div:last-child {
+        border-inline-end: 0;
+        margin-inline-end: 0;
+        padding-inline-end: 0;
+      }
+      .colophon dt {
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .colophon dd {
+        margin: 2px 0 0;
+        font-size: 27px;
+        font-weight: 600;
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        padding: 0 32px 64px;
+      }
+      section {
+        padding: 28px 0 32px;
+        border-top: 1px solid var(--rule-strong);
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        align-items: baseline;
+        margin-bottom: 16px;
+      }
+      .section-head h2 {
+        margin: 0;
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: 32px;
+        line-height: 1.1;
+      }
+      .section-head p {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.45;
+        color: var(--muted);
+        text-align: end;
+        max-width: 42ch;
+        font-variant-numeric: tabular-nums;
+      }
+      .controls {
+        margin-top: 24px;
+        padding: 16px 18px;
+        background: var(--paper-2);
+      }
+      .control-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 28px;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .control-row + .control-row {
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--rule);
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+        align-items: baseline;
+      }
+      .tab {
+        appearance: none;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        border-radius: 0;
+        background: transparent;
+        color: var(--ink-2);
+        padding: 2px 1px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .tab:hover {
+          color: var(--ink);
+          border-bottom-color: var(--rule-strong);
+        }
+      }
+      .tab.active {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+        font-weight: 600;
+      }
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink-2);
+      }
+      .search input {
+        width: min(280px, 55vw);
+        border: 0;
+        border-bottom: 1px solid var(--ink);
+        border-radius: 0;
+        background: transparent;
+        color: var(--ink);
+        padding: 5px 2px;
+        font: inherit;
+        font-size: 14px;
+      }
+      .search input:focus {
+        background: var(--paper-3);
+      }
+      .search input::placeholder {
+        color: var(--muted);
+      }
+      .conventions {
+        justify-content: flex-start;
+      }
+      .conventions label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--ink-2);
+      }
+      select {
+        border: 1px solid var(--rule-strong);
+        border-radius: 0;
+        background: var(--paper-3);
+        color: var(--ink);
+        padding: 5px 8px;
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+        accent-color: var(--accent);
+      }
+      @media (hover: hover) and (pointer: fine) {
+        select:hover {
+          border-color: var(--ink);
+        }
+      }
+      .convention-note {
+        margin-block: 0;
+        margin-inline-start: auto;
+        font-family: var(--serif);
+        font-size: 17px;
+        color: var(--ink-2);
+      }
+      .dashboard {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.65fr);
+        gap: 36px;
+        align-items: start;
+      }
+      .dashboard > * {
+        min-width: 0;
+      }
+      .dashboard.two {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+      .heatmap-wrap {
+        overflow: auto;
+        scrollbar-gutter: stable;
+        overscroll-behavior-x: contain;
+        max-height: 580px;
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+        background: var(--paper);
+      }
+      .scroll-hint {
+        display: none;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 780px;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        padding: 8px 3px;
+        border-bottom: 1px solid var(--ink);
+        background: var(--paper);
+        font-size: 10px;
+        font-weight: 500;
+        text-align: center;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      th.claim-col {
+        inset-inline-start: 0;
+        z-index: 3;
+        min-width: 230px;
+        text-align: start;
+        padding-inline-start: 8px;
+      }
+      td.claim-col {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 1;
+        min-width: 230px;
+        padding: 10px 10px 10px 8px;
+        border-bottom: 1px solid var(--rule);
+        background: var(--paper);
+      }
+      td.claim-col b {
+        display: block;
+        font-family: var(--serif);
+        font-weight: 600;
+        font-size: 17px;
+        line-height: 1.15;
+      }
+      td.claim-col span {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      td {
+        padding: 3px;
+        border-bottom: 1px solid var(--rule);
+      }
+      .cell {
+        appearance: none;
+        display: block;
+        width: 100%;
+        height: 24px;
+        border: 1px solid var(--rule);
+        border-radius: 0;
+        background: var(--miss);
+        padding: 0;
+        cursor: pointer;
+      }
+      .cell.hit {
+        background: var(--hold);
+        border-color: var(--hold);
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .cell:hover {
+          outline: 1px solid var(--ink);
+          outline-offset: 0;
+        }
+      }
+      .cell.selected {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      .detail-panel {
+        position: sticky;
+        top: 20px;
+        align-self: start;
+        padding-inline-start: 26px;
+      }
+      #detail h3 {
+        margin: 0 0 14px;
+        font-family: var(--serif);
+        font-size: 37px;
+        font-weight: 600;
+        line-height: 1.05;
+      }
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin: 16px 0;
+        border-top: 1px solid var(--ink);
+      }
+      .detail-grid div {
+        padding: 9px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .detail-grid div:nth-child(odd) {
+        padding-inline-end: 10px;
+      }
+      .detail-grid span {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .detail-grid b {
+        font-size: 23px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .verdict {
+        display: inline-block;
+        border: 1.5px solid currentColor;
+        padding: 3px 10px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+      .verdict.pass {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--paper);
+      }
+      .verdict.fail {
+        color: var(--accent);
+        background: transparent;
+      }
+      #detail .verdict {
+        margin-top: 12px;
+      }
+      .ticks {
+        display: flex;
+        gap: 4px;
+        margin: 24px 0 8px;
+        align-items: flex-start;
+      }
+      .tick {
+        flex: 1;
+        height: 26px;
+        background: var(--rule);
+      }
+      .tick.filled {
+        background: var(--ink);
+        border-color: var(--ink);
+      }
+      .tick.mark {
+        background: var(--accent);
+        border-color: var(--accent);
+        height: 37px;
+      }
+      .tick-label {
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .fork-toggle {
+        display: inline-flex;
+        border: 1px solid var(--ink);
+        margin-bottom: 20px;
+      }
+      .fork-toggle button {
+        appearance: none;
+        border: 0;
+        border-inline-end: 1px solid var(--ink);
+        border-radius: 0;
+        background: transparent;
+        color: var(--ink-2);
+        padding: 7px 16px;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+      }
+      .fork-toggle button:last-child {
+        border-inline-end: 0;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .fork-toggle button:hover:not(.active) {
+          background: var(--paper-3);
+          color: var(--ink);
+        }
+      }
+      .fork-toggle button.active {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      .bar-row {
+        margin: 18px 0;
+      }
+      .bar-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .bar-head span {
+        font-family: var(--serif);
+        font-size: 20px;
+        color: var(--ink);
+      }
+      .bar-head b {
+        font-size: 17px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .bar-track {
+        position: relative;
+        height: 10px;
+        margin-top: 7px;
+        background: var(--paper-3);
+      }
+      .bar-fill {
+        height: 100%;
+        width: 100%;
+        transform-origin: left center;
+        background: var(--ink);
+        transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      #qaf-bars .bar-fill {
+        background: var(--accent);
+      }
+      .bar-target {
+        position: absolute;
+        top: -4px;
+        bottom: -4px;
+        width: 2px;
+        background: var(--accent);
+      }
+      .bar-target::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        inset-inline-start: 50%;
+        width: 7px;
+        height: 7px;
+        background: var(--accent);
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
+      .bar-note {
+        margin-top: 7px;
+        font-size: 12px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .fine {
+        margin: 10px 0 0;
+        font-family: var(--serif);
+        font-size: 17px;
+        line-height: 1.4;
+        color: var(--ink-2);
+      }
+      .sura-grid {
+        display: grid;
+        grid-template-columns: repeat(19, minmax(0, 1fr));
+        gap: 2px;
+      }
+      .sura {
+        position: relative;
+        display: grid;
+        place-items: center;
+        aspect-ratio: 1;
+        border: 1px solid var(--rule);
+        border-radius: 0;
+        background: var(--paper-3);
+        color: var(--ink);
+        padding: 0;
+        font-family: var(--sans);
+        font-size: 10px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+      }
+      .sura:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 0;
+        z-index: 2;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .sura:hover {
+          outline: 2px solid var(--ink);
+          outline-offset: 0;
+          z-index: 2;
+        }
+      }
+      .sura.div19 {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--paper);
+        font-weight: 600;
+      }
+      .sura.initial::after {
+        content: "";
+        position: absolute;
+        top: 4px;
+        inset-inline-end: 4px;
+        width: 5px;
+        height: 5px;
+        background: var(--accent);
+      }
+      .claims-list {
+        border-top: 1px solid var(--ink);
+      }
+      .claim-row {
+        display: grid;
+        grid-template-columns: 110px minmax(0, 1fr) 130px 66px;
+        gap: 14px;
+        align-items: center;
+        width: 100%;
+        border: 0;
+        border-bottom: 1px solid var(--rule);
+        border-radius: 0;
+        background: transparent;
+        color: var(--ink);
+        padding: 11px 10px;
+        text-align: start;
+        font: inherit;
+        cursor: pointer;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .claim-row:hover {
+          background: var(--paper-2);
+        }
+      }
+      .claim-row.selected {
+        background: var(--paper-2);
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+      }
+      .claim-row .family {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .claim-row .source {
+        font-family: var(--serif);
+        font-weight: 600;
+        font-size: 19px;
+        line-height: 1.15;
+      }
+      .claim-row .numbers {
+        font-size: 13px;
+        text-align: end;
+        font-variant-numeric: tabular-nums;
+      }
+      .claim-row .numbers b {
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .claim-row .verdict {
+        justify-self: end;
+      }
+      footer {
+        padding: 22px 32px 44px;
+        border-top: 4px double var(--ink);
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      footer p {
+        margin: 4px 0;
+      }
+      footer code {
+        font-family: var(--serif);
+        font-size: 15px;
+        color: var(--ink-2);
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .tab:active,
+        .theme-toggle:active,
+        .fork-toggle button:active {
+          transform: scale(0.97);
+        }
+      }
+      .tab,
+      .fork-toggle button {
+        transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      .colophon > div:last-child dd {
+        color: var(--accent);
+        font-size: 34px;
+      }
+      .glossary {
+        margin: 12px 0 0;
+        color: var(--ink-2);
+        font-size: 12.5px;
+        line-height: 1.5;
+      }
+      @media (width <= 700px) {
+        .search input,
+        select {
+          font-size: 16px;
+        }
+        .sura-panel {
+          overflow-x: auto;
+        }
+        .sura-grid {
+          min-width: 568px;
+        }
+      }
+      @media (width <= 980px) {
+        .masthead-main {
+          grid-template-columns: 1fr;
+          gap: 26px;
+        }
+        .anchor {
+          max-width: 520px;
+          border-inline-start: 0;
+          border-top: 3px solid var(--accent);
+          padding: 18px 0 0;
+        }
+        .dashboard,
+        .dashboard.two {
+          grid-template-columns: 1fr;
+        }
+        .detail-panel {
+          position: static;
+          border-inline-start: 0;
+          border-top: 3px double var(--rule-strong);
+          padding: 22px 0 0;
+        }
+        .fork-toggle button {
+          padding: 7px 12px;
+        }
+      }
+      @media (width <= 700px) {
+        .masthead {
+          padding: 18px 18px 0;
+        }
+        main {
+          padding: 0 18px 48px;
+        }
+        footer {
+          padding: 18px 18px 36px;
+        }
+        .masthead-top {
+          font-size: 11px;
+        }
+        .masthead-main {
+          padding: 28px 0 22px;
+        }
+        .title-lockup {
+          gap: 12px;
+        }
+        .logo {
+          width: 34px;
+          flex-basis: 34px;
+          margin-top: 10px;
+        }
+        .colophon > div {
+          padding-inline-end: 16px;
+          margin-inline-end: 16px;
+        }
+        .colophon dd {
+          font-size: 22px;
+        }
+        .controls {
+          padding: 14px 12px;
+          margin-top: 18px;
+        }
+        .section-head {
+          display: block;
+        }
+        .section-head h2 {
+          font-size: 27px;
+        }
+        .section-head p {
+          text-align: start;
+          margin-top: 4px;
+        }
+        .scroll-hint {
+          display: block;
+          margin: 8px 0 0;
+          font-size: 12px;
+          color: var(--muted);
+        }
+        .claim-row {
+          grid-template-columns: 1fr 108px 60px;
+          gap: 2px 10px;
+          padding: 10px 8px;
+        }
+        .claim-row .family {
+          grid-column: 1;
+          grid-row: 1;
+        }
+        .claim-row .source {
+          grid-column: 1;
+          grid-row: 2;
+        }
+        .claim-row .numbers {
+          grid-column: 2;
+          grid-row: 1 / span 2;
+        }
+        .claim-row .verdict {
+          grid-column: 3;
+          grid-row: 1 / span 2;
+        }
+        .sura {
+          font-size: 8px;
+        }
+        .sura.initial::after {
+          top: 2px;
+          inset-inline-end: 2px;
+          width: 3px;
+          height: 3px;
+        }
+      }
+      @media (width <= 420px) {
+        .masthead-top .meta {
+          max-width: 230px;
+        }
+        .colophon > div {
+          flex: 1 1 42%;
+          border-inline-end: 0;
+          padding-inline-end: 12px;
+          margin-inline-end: 0;
+        }
+        .search {
+          width: 100%;
+        }
+        .search input {
+          width: 100%;
+        }
+        .convention-note {
+          margin-inline-start: 0;
+        }
+        .fork-toggle {
+          display: flex;
+        }
+        .fork-toggle button {
+          flex: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bar-fill,
+        .tab,
+        .fork-toggle button {
+          transition: none !important;
+        }
+        .theme-toggle {
+          transition:
+            background-color 150ms ease,
+            color 150ms ease !important;
+        }
+        html {
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-top">
+        <span class="meta">Tanzil Simple Clean 1.1/Hafs/6,236 verses</span>
+        <button class="theme-toggle" id="theme" type="button">Dark</button>
+      </div>
+      <div class="masthead-main">
+        <div>
+          <div class="title-lockup">
+            <div class="logo" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 240 240"
+                role="img"
+                aria-label="Muddaththir Matrix"
+              >
+                <path
+                  d="M120.0 34.0L120.0 16.0M147.9 38.7L153.8 21.6M172.8 52.1L183.9 37.9M192.0 73.0L207.1 63.1M203.4 98.9L220.8 94.5M205.7 127.1L223.6 128.6M198.8 154.5L215.2 161.8M183.3 178.2L196.5 190.4M160.9 195.6L169.5 211.5M134.2 204.8L137.1 222.6M105.8 204.8L102.9 222.6M79.1 195.6L70.5 211.5M56.7 178.2L43.5 190.4M41.2 154.5L24.8 161.8M34.3 127.1L16.4 128.6M36.6 98.9L19.2 94.5M48.0 73.0L32.9 63.1M67.2 52.1L56.1 37.9M92.1 38.7L86.2 21.6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="square"
+                />
+                <text
+                  x="120"
+                  y="144"
+                  text-anchor="middle"
+                  font-family="Georgia, 'Liberation Serif', serif"
+                  font-size="72"
+                  font-weight="700"
+                  fill="var(--accent, #1f3bb3)"
+                >
+                  19
+                </text>
+              </svg>
+            </div>
+            <h1><span>Muddaththir</span><span class="accent">Matrix</span></h1>
+          </div>
+          <p class="standfirst">
+            This page recounts the 19-based claims made for the Quran from the
+            Tanzil text. Select a claim, then change the text, opening, alif, or
+            word rule to read the count against its published target.
+          </p>
+        </div>
+        <figure class="anchor">
+          <p class="arabic" lang="ar" dir="rtl">عليها تسعة عشر</p>
+          <figcaption>“Over it are nineteen.” 74:30</figcaption>
+        </figure>
+      </div>
+      <dl class="colophon" id="stats"></dl>
+    </header>
+    <main>
+      <section class="controls" aria-label="Filters">
+        <div class="control-row">
+          <div
+            class="tabs"
+            id="families"
+            role="group"
+            aria-label="Filter by claim family"
+          ></div>
+          <label class="search"
+            ><span>Search</span
+            ><input id="search" type="search" placeholder="claim or sura"
+          /></label>
+        </div>
+        <div class="control-row conventions">
+          <label>Text<select id="text"></select></label>
+          <label>Opening<select id="opening"></select></label>
+          <label>Alif<select id="alif"></select></label>
+          <label>Word rule<select id="word-rule"></select></label>
+          <p class="convention-note" id="convention-note"></p>
+          <p class="glossary">
+            Opening adds the 112 sura-opening basmalas. Normalized folds
+            hamza-alif to plain alif; bare counts the bare alif form. Contains
+            counts tokens that contain the word. Exact counts whole-token
+            matches.
+          </p>
+        </div>
+      </section>
+
+      <section class="dashboard" aria-label="Claim matrix">
+        <div class="heatmap-panel">
+          <div class="section-head">
+            <h2>Claims × conventions</h2>
+            <p>
+              Each claim runs under 16 conventions. A filled square marks a
+              count that hits its target.
+            </p>
+          </div>
+          <div class="heatmap-wrap"><table id="heatmap"></table></div>
+          <p class="scroll-hint">Scroll sideways for all 16 conventions.</p>
+        </div>
+        <aside class="detail-panel">
+          <div class="section-head">
+            <h2>Selected claim</h2>
+            <p id="detail-id"></p>
+          </div>
+          <div id="detail"></div>
+          <div class="ticks" id="ring" aria-hidden="true"></div>
+          <p class="tick-label" id="tick-label"></p>
+        </aside>
+      </section>
+
+      <section class="dashboard two" aria-label="Fork and Qaf counts">
+        <div class="fork-panel">
+          <div class="section-head">
+            <h2>9:128-129 fork</h2>
+          </div>
+          <div class="fork-toggle" role="group" aria-label="Text edition">
+            <button id="fork-intact" class="active" type="button">
+              Intact 6,236
+            </button>
+            <button id="fork-minus" type="button">Minus 9:128-129/6,234</button>
+          </div>
+          <div id="fork-bars"></div>
+          <p class="fine" id="fork-note"></p>
+        </div>
+        <div class="qaf-panel">
+          <div class="section-head">
+            <h2>Qaf counts</h2>
+            <p>57 + 57 = 114 = 19 × 6</p>
+          </div>
+          <div id="qaf-bars"></div>
+        </div>
+      </section>
+
+      <section class="sura-panel" aria-label="114 suras">
+        <div class="section-head">
+          <h2>114 suras/6 × 19</h2>
+          <p>
+            Filled cells mark suras with verse counts divisible by 19, and red
+            corners mark suras that open with initials.
+          </p>
+        </div>
+        <div class="sura-grid" id="sura-grid"></div>
+        <p class="fine" id="sura-note">
+          Select a cell to see its verse count and remainder mod 19.
+        </p>
+      </section>
+
+      <section class="claims-panel" aria-label="Claim index">
+        <div class="section-head">
+          <h2>Claim index</h2>
+          <p id="cards-count"></p>
+        </div>
+        <div class="claims-list" id="cards"></div>
+      </section>
+    </main>
+    <footer>
+      <p>
+        Data: Tanzil Quran Text, Simple Clean 1.1, Hafs numbering, 6,236 verses,
+        CC BY 3.0
+      </p>
+    </footer>
+    <script id="matrix-data" type="application/json">{"axes": {"alif": ["normalized", "bare" ],"opening": ["yes", "no" ],"text": ["intact", "minus_9_128_129" ],"word_rule": ["contains", "exact" ]},"claims": [ {"family":"Structure","id":"basmala_letters","source":"Basmala has 19 letters"},  {"family":"Structure","id":"suras","source":"114 suras = 19×6"},  {"family":"Structure","id":"basmala_count","source":"114 basmalas = 19×6"},  {"family":"Structure","id":"gap_9_27","source":"Sura numbers 9–27 sum to 342 = 19×18"},  {"family":"Revelation","id":"sura96_verses","source":"Sura 96 has 19 verses"},  {"family":"Revelation","id":"sura96_letters","source":"Sura 96 has 285 letters"},  {"family":"Revelation","id":"first_rev_words","source":"96:1–5 has 19 words"},  {"family":"Revelation","id":"first_rev_letters","source":"96:1–5 has 76 letters"},  {"family":"Revelation","id":"sura110_words","source":"Sura 110 has 19 words"},  {"family":"Revelation","id":"sura110_first_letters","source":"110:1 has 19 letters"},  {"family":"Initials","id":"alm_2","source":"Sura 2 ALM = 9,899 = 19×521"},  {"family":"Initials","id":"alm_3","source":"Sura 3 ALM = 5,662 = 19×298"},  {"family":"Initials","id":"alms_7","source":"Sura 7 ALMS = 5,320 = 19×280"},  {"family":"Initials","id":"alr_10","source":"Sura 10 ALR = 2,489 = 19×131"},  {"family":"Initials","id":"alr_11","source":"Sura 11 ALR = 2,489 = 19×131"},  {"family":"Initials","id":"alr_12","source":"Sura 12 ALR = 2,375 = 19×125"},  {"family":"Initials","id":"almr_13","source":"Sura 13 ALMR = 1,482 = 19×78"},  {"family":"Initials","id":"alr_14","source":"Sura 14 ALR = 1,197 = 19×63"},  {"family":"Initials","id":"alr_15","source":"Sura 15 ALR = 912 = 19×48"},  {"family":"Initials","id":"khyas_19","source":"Sura 19 KHYAS = 798 = 19×42"},  {"family":"Initials","id":"alm_29","source":"Sura 29 ALM = 1,672 = 19×88"},  {"family":"Initials","id":"alm_30","source":"Sura 30 ALM = 1,254 = 19×66"},  {"family":"Initials","id":"alm_31","source":"Sura 31 ALM = 817 = 19×43"},  {"family":"Initials","id":"alm_32","source":"Sura 32 ALM = 570 = 19×30"},  {"family":"Initials","id":"ys_36","source":"Sura 36 YS = 285 = 19×15"},  {"family":"Letters","id":"qaf_50","source":"Sura 50 has 57 Qaf = 19×3"},  {"family":"Letters","id":"qaf_42","source":"Sura 42 has 57 Qaf = 19×3"},  {"family":"Letters","id":"nun_68","source":"Sura 68 has 133 Nun = 19×7"},  {"family":"Words","id":"allah","source":"Allah = 2,698 = 19×142"},  {"family":"Words","id":"rahman","source":"Al-Rahman = 57 = 19×3"},  {"family":"Words","id":"rahim","source":"Al-Raheem = 114 = 19×6"},  {"family":"Words","id":"ism","source":"Ism = 19"} ],"fork": {"allah": {"intact":2708,"minus":2707},"rahim": {"intact":115,"minus":114}},"rows": [ {"alif":"normalized","claim":"basmala_letters","family":"Structure","holds":true,"observed":19,"opening":"yes","target":19,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"basmala_letters","family":"Structure","holds":true,"observed":19,"opening":"yes","target":19,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"basmala_letters","family":"Structure","holds":true,"observed":19,"opening":"yes","target":19,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"basmala_letters","family":"Structure","holds":true,"observed":19,"opening":"yes","target":19,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"basmala_letters","family":"Structure","holds":true,"observed":19,"opening":"no","target":19,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"basmala_letters","family":"Structure","holds":true,"observed":19,"opening":"no","target":19,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"basmala_letters","family":"Structure","holds":true,"observed":19,"opening":"no","target":19,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"basmala_letters","family":"Structure","holds":true,"observed":19,"opening":"no","target":19,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"basmala_letters","family":"Structure","holds":true,"observed":19,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"basmala_letters","family":"Structure","holds":true,"observed":19,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"basmala_letters","family":"Structure","holds":true,"observed":19,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"basmala_letters","family":"Structure","holds":true,"observed":19,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"basmala_letters","family":"Structure","holds":true,"observed":19,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"basmala_letters","family":"Structure","holds":true,"observed":19,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"basmala_letters","family":"Structure","holds":true,"observed":19,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"basmala_letters","family":"Structure","holds":true,"observed":19,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"suras","family":"Structure","holds":true,"observed":114,"opening":"yes","target":114,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"suras","family":"Structure","holds":true,"observed":114,"opening":"yes","target":114,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"suras","family":"Structure","holds":true,"observed":114,"opening":"yes","target":114,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"suras","family":"Structure","holds":true,"observed":114,"opening":"yes","target":114,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"suras","family":"Structure","holds":true,"observed":114,"opening":"no","target":114,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"suras","family":"Structure","holds":true,"observed":114,"opening":"no","target":114,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"suras","family":"Structure","holds":true,"observed":114,"opening":"no","target":114,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"suras","family":"Structure","holds":true,"observed":114,"opening":"no","target":114,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"suras","family":"Structure","holds":true,"observed":114,"opening":"yes","target":114,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"suras","family":"Structure","holds":true,"observed":114,"opening":"yes","target":114,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"suras","family":"Structure","holds":true,"observed":114,"opening":"yes","target":114,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"suras","family":"Structure","holds":true,"observed":114,"opening":"yes","target":114,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"suras","family":"Structure","holds":true,"observed":114,"opening":"no","target":114,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"suras","family":"Structure","holds":true,"observed":114,"opening":"no","target":114,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"suras","family":"Structure","holds":true,"observed":114,"opening":"no","target":114,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"suras","family":"Structure","holds":true,"observed":114,"opening":"no","target":114,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"basmala_count","family":"Structure","holds":true,"observed":114,"opening":"yes","target":114,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"basmala_count","family":"Structure","holds":true,"observed":114,"opening":"yes","target":114,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"basmala_count","family":"Structure","holds":true,"observed":114,"opening":"yes","target":114,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"basmala_count","family":"Structure","holds":true,"observed":114,"opening":"yes","target":114,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"basmala_count","family":"Structure","holds":true,"observed":114,"opening":"no","target":114,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"basmala_count","family":"Structure","holds":true,"observed":114,"opening":"no","target":114,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"basmala_count","family":"Structure","holds":true,"observed":114,"opening":"no","target":114,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"basmala_count","family":"Structure","holds":true,"observed":114,"opening":"no","target":114,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"basmala_count","family":"Structure","holds":true,"observed":114,"opening":"yes","target":114,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"basmala_count","family":"Structure","holds":true,"observed":114,"opening":"yes","target":114,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"basmala_count","family":"Structure","holds":true,"observed":114,"opening":"yes","target":114,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"basmala_count","family":"Structure","holds":true,"observed":114,"opening":"yes","target":114,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"basmala_count","family":"Structure","holds":true,"observed":114,"opening":"no","target":114,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"basmala_count","family":"Structure","holds":true,"observed":114,"opening":"no","target":114,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"basmala_count","family":"Structure","holds":true,"observed":114,"opening":"no","target":114,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"basmala_count","family":"Structure","holds":true,"observed":114,"opening":"no","target":114,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"gap_9_27","family":"Structure","holds":true,"observed":342,"opening":"yes","target":342,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"gap_9_27","family":"Structure","holds":true,"observed":342,"opening":"yes","target":342,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"gap_9_27","family":"Structure","holds":true,"observed":342,"opening":"yes","target":342,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"gap_9_27","family":"Structure","holds":true,"observed":342,"opening":"yes","target":342,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"gap_9_27","family":"Structure","holds":true,"observed":342,"opening":"no","target":342,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"gap_9_27","family":"Structure","holds":true,"observed":342,"opening":"no","target":342,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"gap_9_27","family":"Structure","holds":true,"observed":342,"opening":"no","target":342,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"gap_9_27","family":"Structure","holds":true,"observed":342,"opening":"no","target":342,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"gap_9_27","family":"Structure","holds":true,"observed":342,"opening":"yes","target":342,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"gap_9_27","family":"Structure","holds":true,"observed":342,"opening":"yes","target":342,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"gap_9_27","family":"Structure","holds":true,"observed":342,"opening":"yes","target":342,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"gap_9_27","family":"Structure","holds":true,"observed":342,"opening":"yes","target":342,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"gap_9_27","family":"Structure","holds":true,"observed":342,"opening":"no","target":342,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"gap_9_27","family":"Structure","holds":true,"observed":342,"opening":"no","target":342,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"gap_9_27","family":"Structure","holds":true,"observed":342,"opening":"no","target":342,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"gap_9_27","family":"Structure","holds":true,"observed":342,"opening":"no","target":342,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"sura96_verses","family":"Revelation","holds":true,"observed":19,"opening":"yes","target":19,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"sura96_verses","family":"Revelation","holds":true,"observed":19,"opening":"yes","target":19,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"sura96_verses","family":"Revelation","holds":true,"observed":19,"opening":"yes","target":19,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"sura96_verses","family":"Revelation","holds":true,"observed":19,"opening":"yes","target":19,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"sura96_verses","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"sura96_verses","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"sura96_verses","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"sura96_verses","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"sura96_verses","family":"Revelation","holds":true,"observed":19,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"sura96_verses","family":"Revelation","holds":true,"observed":19,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"sura96_verses","family":"Revelation","holds":true,"observed":19,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"sura96_verses","family":"Revelation","holds":true,"observed":19,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"sura96_verses","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"sura96_verses","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"sura96_verses","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"sura96_verses","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"sura96_letters","family":"Revelation","holds":false,"observed":307,"opening":"yes","target":285,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"sura96_letters","family":"Revelation","holds":false,"observed":307,"opening":"yes","target":285,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"sura96_letters","family":"Revelation","holds":false,"observed":307,"opening":"yes","target":285,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"sura96_letters","family":"Revelation","holds":false,"observed":307,"opening":"yes","target":285,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"sura96_letters","family":"Revelation","holds":false,"observed":288,"opening":"no","target":285,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"sura96_letters","family":"Revelation","holds":false,"observed":288,"opening":"no","target":285,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"sura96_letters","family":"Revelation","holds":false,"observed":288,"opening":"no","target":285,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"sura96_letters","family":"Revelation","holds":false,"observed":288,"opening":"no","target":285,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"sura96_letters","family":"Revelation","holds":false,"observed":307,"opening":"yes","target":285,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"sura96_letters","family":"Revelation","holds":false,"observed":307,"opening":"yes","target":285,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"sura96_letters","family":"Revelation","holds":false,"observed":307,"opening":"yes","target":285,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"sura96_letters","family":"Revelation","holds":false,"observed":307,"opening":"yes","target":285,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"sura96_letters","family":"Revelation","holds":false,"observed":288,"opening":"no","target":285,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"sura96_letters","family":"Revelation","holds":false,"observed":288,"opening":"no","target":285,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"sura96_letters","family":"Revelation","holds":false,"observed":288,"opening":"no","target":285,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"sura96_letters","family":"Revelation","holds":false,"observed":288,"opening":"no","target":285,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"first_rev_words","family":"Revelation","holds":false,"observed":24,"opening":"yes","target":19,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"first_rev_words","family":"Revelation","holds":false,"observed":24,"opening":"yes","target":19,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"first_rev_words","family":"Revelation","holds":false,"observed":24,"opening":"yes","target":19,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"first_rev_words","family":"Revelation","holds":false,"observed":24,"opening":"yes","target":19,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"first_rev_words","family":"Revelation","holds":false,"observed":20,"opening":"no","target":19,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"first_rev_words","family":"Revelation","holds":false,"observed":20,"opening":"no","target":19,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"first_rev_words","family":"Revelation","holds":false,"observed":20,"opening":"no","target":19,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"first_rev_words","family":"Revelation","holds":false,"observed":20,"opening":"no","target":19,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"first_rev_words","family":"Revelation","holds":false,"observed":24,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"first_rev_words","family":"Revelation","holds":false,"observed":24,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"first_rev_words","family":"Revelation","holds":false,"observed":24,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"first_rev_words","family":"Revelation","holds":false,"observed":24,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"first_rev_words","family":"Revelation","holds":false,"observed":20,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"first_rev_words","family":"Revelation","holds":false,"observed":20,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"first_rev_words","family":"Revelation","holds":false,"observed":20,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"first_rev_words","family":"Revelation","holds":false,"observed":20,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"first_rev_letters","family":"Revelation","holds":false,"observed":97,"opening":"yes","target":76,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"first_rev_letters","family":"Revelation","holds":false,"observed":97,"opening":"yes","target":76,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"first_rev_letters","family":"Revelation","holds":false,"observed":97,"opening":"yes","target":76,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"first_rev_letters","family":"Revelation","holds":false,"observed":97,"opening":"yes","target":76,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"first_rev_letters","family":"Revelation","holds":false,"observed":78,"opening":"no","target":76,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"first_rev_letters","family":"Revelation","holds":false,"observed":78,"opening":"no","target":76,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"first_rev_letters","family":"Revelation","holds":false,"observed":78,"opening":"no","target":76,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"first_rev_letters","family":"Revelation","holds":false,"observed":78,"opening":"no","target":76,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"first_rev_letters","family":"Revelation","holds":false,"observed":97,"opening":"yes","target":76,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"first_rev_letters","family":"Revelation","holds":false,"observed":97,"opening":"yes","target":76,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"first_rev_letters","family":"Revelation","holds":false,"observed":97,"opening":"yes","target":76,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"first_rev_letters","family":"Revelation","holds":false,"observed":97,"opening":"yes","target":76,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"first_rev_letters","family":"Revelation","holds":false,"observed":78,"opening":"no","target":76,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"first_rev_letters","family":"Revelation","holds":false,"observed":78,"opening":"no","target":76,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"first_rev_letters","family":"Revelation","holds":false,"observed":78,"opening":"no","target":76,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"first_rev_letters","family":"Revelation","holds":false,"observed":78,"opening":"no","target":76,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"sura110_words","family":"Revelation","holds":false,"observed":23,"opening":"yes","target":19,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"sura110_words","family":"Revelation","holds":false,"observed":23,"opening":"yes","target":19,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"sura110_words","family":"Revelation","holds":false,"observed":23,"opening":"yes","target":19,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"sura110_words","family":"Revelation","holds":false,"observed":23,"opening":"yes","target":19,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"sura110_words","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"sura110_words","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"sura110_words","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"sura110_words","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"sura110_words","family":"Revelation","holds":false,"observed":23,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"sura110_words","family":"Revelation","holds":false,"observed":23,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"sura110_words","family":"Revelation","holds":false,"observed":23,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"sura110_words","family":"Revelation","holds":false,"observed":23,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"sura110_words","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"sura110_words","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"sura110_words","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"sura110_words","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"sura110_first_letters","family":"Revelation","holds":false,"observed":38,"opening":"yes","target":19,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"sura110_first_letters","family":"Revelation","holds":false,"observed":38,"opening":"yes","target":19,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"sura110_first_letters","family":"Revelation","holds":false,"observed":38,"opening":"yes","target":19,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"sura110_first_letters","family":"Revelation","holds":false,"observed":38,"opening":"yes","target":19,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"sura110_first_letters","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"sura110_first_letters","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"sura110_first_letters","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"sura110_first_letters","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"sura110_first_letters","family":"Revelation","holds":false,"observed":38,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"sura110_first_letters","family":"Revelation","holds":false,"observed":38,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"sura110_first_letters","family":"Revelation","holds":false,"observed":38,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"sura110_first_letters","family":"Revelation","holds":false,"observed":38,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"sura110_first_letters","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"sura110_first_letters","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"sura110_first_letters","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"sura110_first_letters","family":"Revelation","holds":true,"observed":19,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alm_2","family":"Initials","holds":false,"observed":10119,"opening":"yes","target":9899,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alm_2","family":"Initials","holds":false,"observed":10119,"opening":"yes","target":9899,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alm_2","family":"Initials","holds":false,"observed":8947,"opening":"yes","target":9899,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alm_2","family":"Initials","holds":false,"observed":8947,"opening":"yes","target":9899,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alm_2","family":"Initials","holds":false,"observed":10109,"opening":"no","target":9899,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alm_2","family":"Initials","holds":false,"observed":10109,"opening":"no","target":9899,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alm_2","family":"Initials","holds":false,"observed":8937,"opening":"no","target":9899,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alm_2","family":"Initials","holds":false,"observed":8937,"opening":"no","target":9899,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alm_2","family":"Initials","holds":false,"observed":10119,"opening":"yes","target":9899,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alm_2","family":"Initials","holds":false,"observed":10119,"opening":"yes","target":9899,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alm_2","family":"Initials","holds":false,"observed":8947,"opening":"yes","target":9899,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alm_2","family":"Initials","holds":false,"observed":8947,"opening":"yes","target":9899,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alm_2","family":"Initials","holds":false,"observed":10109,"opening":"no","target":9899,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alm_2","family":"Initials","holds":false,"observed":10109,"opening":"no","target":9899,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alm_2","family":"Initials","holds":false,"observed":8937,"opening":"no","target":9899,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alm_2","family":"Initials","holds":false,"observed":8937,"opening":"no","target":9899,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alm_3","family":"Initials","holds":false,"observed":5807,"opening":"yes","target":5662,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alm_3","family":"Initials","holds":false,"observed":5807,"opening":"yes","target":5662,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alm_3","family":"Initials","holds":false,"observed":5153,"opening":"yes","target":5662,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alm_3","family":"Initials","holds":false,"observed":5153,"opening":"yes","target":5662,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alm_3","family":"Initials","holds":false,"observed":5797,"opening":"no","target":5662,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alm_3","family":"Initials","holds":false,"observed":5797,"opening":"no","target":5662,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alm_3","family":"Initials","holds":false,"observed":5143,"opening":"no","target":5662,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alm_3","family":"Initials","holds":false,"observed":5143,"opening":"no","target":5662,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alm_3","family":"Initials","holds":false,"observed":5807,"opening":"yes","target":5662,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alm_3","family":"Initials","holds":false,"observed":5807,"opening":"yes","target":5662,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alm_3","family":"Initials","holds":false,"observed":5153,"opening":"yes","target":5662,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alm_3","family":"Initials","holds":false,"observed":5153,"opening":"yes","target":5662,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alm_3","family":"Initials","holds":false,"observed":5797,"opening":"no","target":5662,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alm_3","family":"Initials","holds":false,"observed":5797,"opening":"no","target":5662,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alm_3","family":"Initials","holds":false,"observed":5143,"opening":"no","target":5662,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alm_3","family":"Initials","holds":false,"observed":5143,"opening":"no","target":5662,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alms_7","family":"Initials","holds":false,"observed":5446,"opening":"yes","target":5320,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alms_7","family":"Initials","holds":false,"observed":5446,"opening":"yes","target":5320,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alms_7","family":"Initials","holds":false,"observed":4752,"opening":"yes","target":5320,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alms_7","family":"Initials","holds":false,"observed":4752,"opening":"yes","target":5320,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alms_7","family":"Initials","holds":false,"observed":5436,"opening":"no","target":5320,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alms_7","family":"Initials","holds":false,"observed":5436,"opening":"no","target":5320,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alms_7","family":"Initials","holds":false,"observed":4742,"opening":"no","target":5320,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alms_7","family":"Initials","holds":false,"observed":4742,"opening":"no","target":5320,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alms_7","family":"Initials","holds":false,"observed":5446,"opening":"yes","target":5320,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alms_7","family":"Initials","holds":false,"observed":5446,"opening":"yes","target":5320,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alms_7","family":"Initials","holds":false,"observed":4752,"opening":"yes","target":5320,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alms_7","family":"Initials","holds":false,"observed":4752,"opening":"yes","target":5320,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alms_7","family":"Initials","holds":false,"observed":5436,"opening":"no","target":5320,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alms_7","family":"Initials","holds":false,"observed":5436,"opening":"no","target":5320,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alms_7","family":"Initials","holds":false,"observed":4742,"opening":"no","target":5320,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alms_7","family":"Initials","holds":false,"observed":4742,"opening":"no","target":5320,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alr_10","family":"Initials","holds":false,"observed":2532,"opening":"yes","target":2489,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alr_10","family":"Initials","holds":false,"observed":2532,"opening":"yes","target":2489,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alr_10","family":"Initials","holds":false,"observed":2167,"opening":"yes","target":2489,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alr_10","family":"Initials","holds":false,"observed":2167,"opening":"yes","target":2489,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alr_10","family":"Initials","holds":false,"observed":2523,"opening":"no","target":2489,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alr_10","family":"Initials","holds":false,"observed":2523,"opening":"no","target":2489,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alr_10","family":"Initials","holds":false,"observed":2158,"opening":"no","target":2489,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alr_10","family":"Initials","holds":false,"observed":2158,"opening":"no","target":2489,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alr_10","family":"Initials","holds":false,"observed":2532,"opening":"yes","target":2489,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alr_10","family":"Initials","holds":false,"observed":2532,"opening":"yes","target":2489,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alr_10","family":"Initials","holds":false,"observed":2167,"opening":"yes","target":2489,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alr_10","family":"Initials","holds":false,"observed":2167,"opening":"yes","target":2489,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alr_10","family":"Initials","holds":false,"observed":2523,"opening":"no","target":2489,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alr_10","family":"Initials","holds":false,"observed":2523,"opening":"no","target":2489,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alr_10","family":"Initials","holds":false,"observed":2158,"opening":"no","target":2489,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alr_10","family":"Initials","holds":false,"observed":2158,"opening":"no","target":2489,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alr_11","family":"Initials","holds":false,"observed":2546,"opening":"yes","target":2489,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alr_11","family":"Initials","holds":false,"observed":2546,"opening":"yes","target":2489,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alr_11","family":"Initials","holds":false,"observed":2104,"opening":"yes","target":2489,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alr_11","family":"Initials","holds":false,"observed":2104,"opening":"yes","target":2489,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alr_11","family":"Initials","holds":false,"observed":2537,"opening":"no","target":2489,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alr_11","family":"Initials","holds":false,"observed":2537,"opening":"no","target":2489,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alr_11","family":"Initials","holds":false,"observed":2095,"opening":"no","target":2489,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alr_11","family":"Initials","holds":false,"observed":2095,"opening":"no","target":2489,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alr_11","family":"Initials","holds":false,"observed":2546,"opening":"yes","target":2489,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alr_11","family":"Initials","holds":false,"observed":2546,"opening":"yes","target":2489,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alr_11","family":"Initials","holds":false,"observed":2104,"opening":"yes","target":2489,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alr_11","family":"Initials","holds":false,"observed":2104,"opening":"yes","target":2489,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alr_11","family":"Initials","holds":false,"observed":2537,"opening":"no","target":2489,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alr_11","family":"Initials","holds":false,"observed":2537,"opening":"no","target":2489,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alr_11","family":"Initials","holds":false,"observed":2095,"opening":"no","target":2489,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alr_11","family":"Initials","holds":false,"observed":2095,"opening":"no","target":2489,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alr_12","family":"Initials","holds":false,"observed":2458,"opening":"yes","target":2375,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alr_12","family":"Initials","holds":false,"observed":2458,"opening":"yes","target":2375,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alr_12","family":"Initials","holds":false,"observed":2009,"opening":"yes","target":2375,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alr_12","family":"Initials","holds":false,"observed":2009,"opening":"yes","target":2375,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alr_12","family":"Initials","holds":false,"observed":2449,"opening":"no","target":2375,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alr_12","family":"Initials","holds":false,"observed":2449,"opening":"no","target":2375,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alr_12","family":"Initials","holds":false,"observed":2000,"opening":"no","target":2375,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alr_12","family":"Initials","holds":false,"observed":2000,"opening":"no","target":2375,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alr_12","family":"Initials","holds":false,"observed":2458,"opening":"yes","target":2375,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alr_12","family":"Initials","holds":false,"observed":2458,"opening":"yes","target":2375,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alr_12","family":"Initials","holds":false,"observed":2009,"opening":"yes","target":2375,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alr_12","family":"Initials","holds":false,"observed":2009,"opening":"yes","target":2375,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alr_12","family":"Initials","holds":false,"observed":2449,"opening":"no","target":2375,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alr_12","family":"Initials","holds":false,"observed":2449,"opening":"no","target":2375,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alr_12","family":"Initials","holds":false,"observed":2000,"opening":"no","target":2375,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alr_12","family":"Initials","holds":false,"observed":2000,"opening":"no","target":2375,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"almr_13","family":"Initials","holds":false,"observed":1508,"opening":"yes","target":1482,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"almr_13","family":"Initials","holds":false,"observed":1508,"opening":"yes","target":1482,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"almr_13","family":"Initials","holds":false,"observed":1351,"opening":"yes","target":1482,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"almr_13","family":"Initials","holds":false,"observed":1351,"opening":"yes","target":1482,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"almr_13","family":"Initials","holds":false,"observed":1496,"opening":"no","target":1482,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"almr_13","family":"Initials","holds":false,"observed":1496,"opening":"no","target":1482,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"almr_13","family":"Initials","holds":false,"observed":1339,"opening":"no","target":1482,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"almr_13","family":"Initials","holds":false,"observed":1339,"opening":"no","target":1482,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"almr_13","family":"Initials","holds":false,"observed":1508,"opening":"yes","target":1482,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"almr_13","family":"Initials","holds":false,"observed":1508,"opening":"yes","target":1482,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"almr_13","family":"Initials","holds":false,"observed":1351,"opening":"yes","target":1482,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"almr_13","family":"Initials","holds":false,"observed":1351,"opening":"yes","target":1482,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"almr_13","family":"Initials","holds":false,"observed":1496,"opening":"no","target":1482,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"almr_13","family":"Initials","holds":false,"observed":1496,"opening":"no","target":1482,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"almr_13","family":"Initials","holds":false,"observed":1339,"opening":"no","target":1482,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"almr_13","family":"Initials","holds":false,"observed":1339,"opening":"no","target":1482,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alr_14","family":"Initials","holds":false,"observed":1230,"opening":"yes","target":1197,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alr_14","family":"Initials","holds":false,"observed":1230,"opening":"yes","target":1197,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alr_14","family":"Initials","holds":false,"observed":1070,"opening":"yes","target":1197,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alr_14","family":"Initials","holds":false,"observed":1070,"opening":"yes","target":1197,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alr_14","family":"Initials","holds":false,"observed":1221,"opening":"no","target":1197,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alr_14","family":"Initials","holds":false,"observed":1221,"opening":"no","target":1197,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alr_14","family":"Initials","holds":false,"observed":1061,"opening":"no","target":1197,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alr_14","family":"Initials","holds":false,"observed":1061,"opening":"no","target":1197,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alr_14","family":"Initials","holds":false,"observed":1230,"opening":"yes","target":1197,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alr_14","family":"Initials","holds":false,"observed":1230,"opening":"yes","target":1197,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alr_14","family":"Initials","holds":false,"observed":1070,"opening":"yes","target":1197,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alr_14","family":"Initials","holds":false,"observed":1070,"opening":"yes","target":1197,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alr_14","family":"Initials","holds":false,"observed":1221,"opening":"no","target":1197,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alr_14","family":"Initials","holds":false,"observed":1221,"opening":"no","target":1197,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alr_14","family":"Initials","holds":false,"observed":1061,"opening":"no","target":1197,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alr_14","family":"Initials","holds":false,"observed":1061,"opening":"no","target":1197,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alr_15","family":"Initials","holds":false,"observed":950,"opening":"yes","target":912,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alr_15","family":"Initials","holds":false,"observed":950,"opening":"yes","target":912,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alr_15","family":"Initials","holds":false,"observed":796,"opening":"yes","target":912,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alr_15","family":"Initials","holds":false,"observed":796,"opening":"yes","target":912,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alr_15","family":"Initials","holds":false,"observed":941,"opening":"no","target":912,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alr_15","family":"Initials","holds":false,"observed":941,"opening":"no","target":912,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alr_15","family":"Initials","holds":false,"observed":787,"opening":"no","target":912,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alr_15","family":"Initials","holds":false,"observed":787,"opening":"no","target":912,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alr_15","family":"Initials","holds":false,"observed":950,"opening":"yes","target":912,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alr_15","family":"Initials","holds":false,"observed":950,"opening":"yes","target":912,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alr_15","family":"Initials","holds":false,"observed":796,"opening":"yes","target":912,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alr_15","family":"Initials","holds":false,"observed":796,"opening":"yes","target":912,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alr_15","family":"Initials","holds":false,"observed":941,"opening":"no","target":912,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alr_15","family":"Initials","holds":false,"observed":941,"opening":"no","target":912,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alr_15","family":"Initials","holds":false,"observed":787,"opening":"no","target":912,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alr_15","family":"Initials","holds":false,"observed":787,"opening":"no","target":912,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"khyas_19","family":"Initials","holds":false,"observed":764,"opening":"yes","target":798,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"khyas_19","family":"Initials","holds":false,"observed":764,"opening":"yes","target":798,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"khyas_19","family":"Initials","holds":false,"observed":764,"opening":"yes","target":798,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"khyas_19","family":"Initials","holds":false,"observed":764,"opening":"yes","target":798,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"khyas_19","family":"Initials","holds":false,"observed":762,"opening":"no","target":798,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"khyas_19","family":"Initials","holds":false,"observed":762,"opening":"no","target":798,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"khyas_19","family":"Initials","holds":false,"observed":762,"opening":"no","target":798,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"khyas_19","family":"Initials","holds":false,"observed":762,"opening":"no","target":798,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"khyas_19","family":"Initials","holds":false,"observed":764,"opening":"yes","target":798,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"khyas_19","family":"Initials","holds":false,"observed":764,"opening":"yes","target":798,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"khyas_19","family":"Initials","holds":false,"observed":764,"opening":"yes","target":798,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"khyas_19","family":"Initials","holds":false,"observed":764,"opening":"yes","target":798,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"khyas_19","family":"Initials","holds":false,"observed":762,"opening":"no","target":798,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"khyas_19","family":"Initials","holds":false,"observed":762,"opening":"no","target":798,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"khyas_19","family":"Initials","holds":false,"observed":762,"opening":"no","target":798,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"khyas_19","family":"Initials","holds":false,"observed":762,"opening":"no","target":798,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alm_29","family":"Initials","holds":false,"observed":1713,"opening":"yes","target":1672,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alm_29","family":"Initials","holds":false,"observed":1713,"opening":"yes","target":1672,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alm_29","family":"Initials","holds":false,"observed":1504,"opening":"yes","target":1672,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alm_29","family":"Initials","holds":false,"observed":1504,"opening":"yes","target":1672,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alm_29","family":"Initials","holds":false,"observed":1703,"opening":"no","target":1672,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alm_29","family":"Initials","holds":false,"observed":1703,"opening":"no","target":1672,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alm_29","family":"Initials","holds":false,"observed":1494,"opening":"no","target":1672,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alm_29","family":"Initials","holds":false,"observed":1494,"opening":"no","target":1672,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alm_29","family":"Initials","holds":false,"observed":1713,"opening":"yes","target":1672,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alm_29","family":"Initials","holds":false,"observed":1713,"opening":"yes","target":1672,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alm_29","family":"Initials","holds":false,"observed":1504,"opening":"yes","target":1672,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alm_29","family":"Initials","holds":false,"observed":1504,"opening":"yes","target":1672,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alm_29","family":"Initials","holds":false,"observed":1703,"opening":"no","target":1672,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alm_29","family":"Initials","holds":false,"observed":1703,"opening":"no","target":1672,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alm_29","family":"Initials","holds":false,"observed":1494,"opening":"no","target":1672,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alm_29","family":"Initials","holds":false,"observed":1494,"opening":"no","target":1672,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alm_30","family":"Initials","holds":false,"observed":1273,"opening":"yes","target":1254,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alm_30","family":"Initials","holds":false,"observed":1273,"opening":"yes","target":1254,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alm_30","family":"Initials","holds":false,"observed":1129,"opening":"yes","target":1254,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alm_30","family":"Initials","holds":false,"observed":1129,"opening":"yes","target":1254,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alm_30","family":"Initials","holds":false,"observed":1263,"opening":"no","target":1254,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alm_30","family":"Initials","holds":false,"observed":1263,"opening":"no","target":1254,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alm_30","family":"Initials","holds":false,"observed":1119,"opening":"no","target":1254,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alm_30","family":"Initials","holds":false,"observed":1119,"opening":"no","target":1254,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alm_30","family":"Initials","holds":false,"observed":1273,"opening":"yes","target":1254,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alm_30","family":"Initials","holds":false,"observed":1273,"opening":"yes","target":1254,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alm_30","family":"Initials","holds":false,"observed":1129,"opening":"yes","target":1254,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alm_30","family":"Initials","holds":false,"observed":1129,"opening":"yes","target":1254,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alm_30","family":"Initials","holds":false,"observed":1263,"opening":"no","target":1254,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alm_30","family":"Initials","holds":false,"observed":1263,"opening":"no","target":1254,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alm_30","family":"Initials","holds":false,"observed":1119,"opening":"no","target":1254,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alm_30","family":"Initials","holds":false,"observed":1119,"opening":"no","target":1254,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alm_31","family":"Initials","holds":false,"observed":861,"opening":"yes","target":817,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alm_31","family":"Initials","holds":false,"observed":861,"opening":"yes","target":817,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alm_31","family":"Initials","holds":false,"observed":758,"opening":"yes","target":817,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alm_31","family":"Initials","holds":false,"observed":758,"opening":"yes","target":817,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alm_31","family":"Initials","holds":false,"observed":851,"opening":"no","target":817,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alm_31","family":"Initials","holds":false,"observed":851,"opening":"no","target":817,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alm_31","family":"Initials","holds":false,"observed":748,"opening":"no","target":817,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alm_31","family":"Initials","holds":false,"observed":748,"opening":"no","target":817,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alm_31","family":"Initials","holds":false,"observed":861,"opening":"yes","target":817,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alm_31","family":"Initials","holds":false,"observed":861,"opening":"yes","target":817,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alm_31","family":"Initials","holds":false,"observed":758,"opening":"yes","target":817,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alm_31","family":"Initials","holds":false,"observed":758,"opening":"yes","target":817,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alm_31","family":"Initials","holds":false,"observed":851,"opening":"no","target":817,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alm_31","family":"Initials","holds":false,"observed":851,"opening":"no","target":817,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alm_31","family":"Initials","holds":false,"observed":748,"opening":"no","target":817,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alm_31","family":"Initials","holds":false,"observed":748,"opening":"no","target":817,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alm_32","family":"Initials","holds":false,"observed":593,"opening":"yes","target":570,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alm_32","family":"Initials","holds":false,"observed":593,"opening":"yes","target":570,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alm_32","family":"Initials","holds":false,"observed":521,"opening":"yes","target":570,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alm_32","family":"Initials","holds":false,"observed":521,"opening":"yes","target":570,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alm_32","family":"Initials","holds":false,"observed":583,"opening":"no","target":570,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"alm_32","family":"Initials","holds":false,"observed":583,"opening":"no","target":570,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"alm_32","family":"Initials","holds":false,"observed":511,"opening":"no","target":570,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"alm_32","family":"Initials","holds":false,"observed":511,"opening":"no","target":570,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"alm_32","family":"Initials","holds":false,"observed":593,"opening":"yes","target":570,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alm_32","family":"Initials","holds":false,"observed":593,"opening":"yes","target":570,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alm_32","family":"Initials","holds":false,"observed":521,"opening":"yes","target":570,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alm_32","family":"Initials","holds":false,"observed":521,"opening":"yes","target":570,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"alm_32","family":"Initials","holds":false,"observed":583,"opening":"no","target":570,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"alm_32","family":"Initials","holds":false,"observed":583,"opening":"no","target":570,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"alm_32","family":"Initials","holds":false,"observed":511,"opening":"no","target":570,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"alm_32","family":"Initials","holds":false,"observed":511,"opening":"no","target":570,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"ys_36","family":"Initials","holds":false,"observed":284,"opening":"yes","target":285,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"ys_36","family":"Initials","holds":false,"observed":284,"opening":"yes","target":285,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"ys_36","family":"Initials","holds":false,"observed":284,"opening":"yes","target":285,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"ys_36","family":"Initials","holds":false,"observed":284,"opening":"yes","target":285,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"ys_36","family":"Initials","holds":false,"observed":282,"opening":"no","target":285,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"ys_36","family":"Initials","holds":false,"observed":282,"opening":"no","target":285,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"ys_36","family":"Initials","holds":false,"observed":282,"opening":"no","target":285,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"ys_36","family":"Initials","holds":false,"observed":282,"opening":"no","target":285,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"ys_36","family":"Initials","holds":false,"observed":284,"opening":"yes","target":285,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"ys_36","family":"Initials","holds":false,"observed":284,"opening":"yes","target":285,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"ys_36","family":"Initials","holds":false,"observed":284,"opening":"yes","target":285,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"ys_36","family":"Initials","holds":false,"observed":284,"opening":"yes","target":285,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"ys_36","family":"Initials","holds":false,"observed":282,"opening":"no","target":285,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"ys_36","family":"Initials","holds":false,"observed":282,"opening":"no","target":285,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"ys_36","family":"Initials","holds":false,"observed":282,"opening":"no","target":285,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"ys_36","family":"Initials","holds":false,"observed":282,"opening":"no","target":285,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"qaf_50","family":"Letters","holds":true,"observed":57,"opening":"yes","target":57,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"qaf_50","family":"Letters","holds":true,"observed":57,"opening":"yes","target":57,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"qaf_50","family":"Letters","holds":true,"observed":57,"opening":"yes","target":57,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"qaf_50","family":"Letters","holds":true,"observed":57,"opening":"yes","target":57,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"qaf_50","family":"Letters","holds":true,"observed":57,"opening":"no","target":57,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"qaf_50","family":"Letters","holds":true,"observed":57,"opening":"no","target":57,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"qaf_50","family":"Letters","holds":true,"observed":57,"opening":"no","target":57,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"qaf_50","family":"Letters","holds":true,"observed":57,"opening":"no","target":57,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"qaf_50","family":"Letters","holds":true,"observed":57,"opening":"yes","target":57,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"qaf_50","family":"Letters","holds":true,"observed":57,"opening":"yes","target":57,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"qaf_50","family":"Letters","holds":true,"observed":57,"opening":"yes","target":57,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"qaf_50","family":"Letters","holds":true,"observed":57,"opening":"yes","target":57,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"qaf_50","family":"Letters","holds":true,"observed":57,"opening":"no","target":57,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"qaf_50","family":"Letters","holds":true,"observed":57,"opening":"no","target":57,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"qaf_50","family":"Letters","holds":true,"observed":57,"opening":"no","target":57,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"qaf_50","family":"Letters","holds":true,"observed":57,"opening":"no","target":57,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"qaf_42","family":"Letters","holds":true,"observed":57,"opening":"yes","target":57,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"qaf_42","family":"Letters","holds":true,"observed":57,"opening":"yes","target":57,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"qaf_42","family":"Letters","holds":true,"observed":57,"opening":"yes","target":57,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"qaf_42","family":"Letters","holds":true,"observed":57,"opening":"yes","target":57,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"qaf_42","family":"Letters","holds":true,"observed":57,"opening":"no","target":57,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"qaf_42","family":"Letters","holds":true,"observed":57,"opening":"no","target":57,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"qaf_42","family":"Letters","holds":true,"observed":57,"opening":"no","target":57,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"qaf_42","family":"Letters","holds":true,"observed":57,"opening":"no","target":57,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"qaf_42","family":"Letters","holds":true,"observed":57,"opening":"yes","target":57,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"qaf_42","family":"Letters","holds":true,"observed":57,"opening":"yes","target":57,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"qaf_42","family":"Letters","holds":true,"observed":57,"opening":"yes","target":57,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"qaf_42","family":"Letters","holds":true,"observed":57,"opening":"yes","target":57,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"qaf_42","family":"Letters","holds":true,"observed":57,"opening":"no","target":57,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"qaf_42","family":"Letters","holds":true,"observed":57,"opening":"no","target":57,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"qaf_42","family":"Letters","holds":true,"observed":57,"opening":"no","target":57,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"qaf_42","family":"Letters","holds":true,"observed":57,"opening":"no","target":57,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"nun_68","family":"Letters","holds":false,"observed":132,"opening":"yes","target":133,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"nun_68","family":"Letters","holds":false,"observed":132,"opening":"yes","target":133,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"nun_68","family":"Letters","holds":false,"observed":132,"opening":"yes","target":133,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"nun_68","family":"Letters","holds":false,"observed":132,"opening":"yes","target":133,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"nun_68","family":"Letters","holds":false,"observed":131,"opening":"no","target":133,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"nun_68","family":"Letters","holds":false,"observed":131,"opening":"no","target":133,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"nun_68","family":"Letters","holds":false,"observed":131,"opening":"no","target":133,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"nun_68","family":"Letters","holds":false,"observed":131,"opening":"no","target":133,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"nun_68","family":"Letters","holds":false,"observed":132,"opening":"yes","target":133,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"nun_68","family":"Letters","holds":false,"observed":132,"opening":"yes","target":133,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"nun_68","family":"Letters","holds":false,"observed":132,"opening":"yes","target":133,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"nun_68","family":"Letters","holds":false,"observed":132,"opening":"yes","target":133,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"nun_68","family":"Letters","holds":false,"observed":131,"opening":"no","target":133,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"nun_68","family":"Letters","holds":false,"observed":131,"opening":"no","target":133,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"nun_68","family":"Letters","holds":false,"observed":131,"opening":"no","target":133,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"nun_68","family":"Letters","holds":false,"observed":131,"opening":"no","target":133,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"allah","family":"Words","holds":false,"observed":2820,"opening":"yes","target":2698,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"allah","family":"Words","holds":false,"observed":116,"opening":"yes","target":2698,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"allah","family":"Words","holds":false,"observed":2820,"opening":"yes","target":2698,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"allah","family":"Words","holds":false,"observed":116,"opening":"yes","target":2698,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"allah","family":"Words","holds":false,"observed":2708,"opening":"no","target":2698,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"allah","family":"Words","holds":false,"observed":116,"opening":"no","target":2698,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"allah","family":"Words","holds":false,"observed":2708,"opening":"no","target":2698,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"allah","family":"Words","holds":false,"observed":116,"opening":"no","target":2698,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"allah","family":"Words","holds":false,"observed":2819,"opening":"yes","target":2698,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"allah","family":"Words","holds":false,"observed":116,"opening":"yes","target":2698,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"allah","family":"Words","holds":false,"observed":2819,"opening":"yes","target":2698,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"allah","family":"Words","holds":false,"observed":116,"opening":"yes","target":2698,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"allah","family":"Words","holds":false,"observed":2707,"opening":"no","target":2698,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"allah","family":"Words","holds":false,"observed":116,"opening":"no","target":2698,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"allah","family":"Words","holds":false,"observed":2707,"opening":"no","target":2698,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"allah","family":"Words","holds":false,"observed":116,"opening":"no","target":2698,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"rahman","family":"Words","holds":false,"observed":177,"opening":"yes","target":57,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"rahman","family":"Words","holds":false,"observed":0,"opening":"yes","target":57,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"rahman","family":"Words","holds":false,"observed":177,"opening":"yes","target":57,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"rahman","family":"Words","holds":false,"observed":0,"opening":"yes","target":57,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"rahman","family":"Words","holds":false,"observed":65,"opening":"no","target":57,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"rahman","family":"Words","holds":false,"observed":0,"opening":"no","target":57,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"rahman","family":"Words","holds":false,"observed":65,"opening":"no","target":57,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"rahman","family":"Words","holds":false,"observed":0,"opening":"no","target":57,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"rahman","family":"Words","holds":false,"observed":177,"opening":"yes","target":57,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"rahman","family":"Words","holds":false,"observed":0,"opening":"yes","target":57,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"rahman","family":"Words","holds":false,"observed":177,"opening":"yes","target":57,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"rahman","family":"Words","holds":false,"observed":0,"opening":"yes","target":57,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"rahman","family":"Words","holds":false,"observed":65,"opening":"no","target":57,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"rahman","family":"Words","holds":false,"observed":0,"opening":"no","target":57,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"rahman","family":"Words","holds":false,"observed":65,"opening":"no","target":57,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"rahman","family":"Words","holds":false,"observed":0,"opening":"no","target":57,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"rahim","family":"Words","holds":false,"observed":227,"opening":"yes","target":114,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"rahim","family":"Words","holds":false,"observed":61,"opening":"yes","target":114,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"rahim","family":"Words","holds":false,"observed":227,"opening":"yes","target":114,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"rahim","family":"Words","holds":false,"observed":61,"opening":"yes","target":114,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"rahim","family":"Words","holds":false,"observed":115,"opening":"no","target":114,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"rahim","family":"Words","holds":false,"observed":61,"opening":"no","target":114,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"rahim","family":"Words","holds":false,"observed":115,"opening":"no","target":114,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"rahim","family":"Words","holds":false,"observed":61,"opening":"no","target":114,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"rahim","family":"Words","holds":false,"observed":226,"opening":"yes","target":114,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"rahim","family":"Words","holds":false,"observed":60,"opening":"yes","target":114,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"rahim","family":"Words","holds":false,"observed":226,"opening":"yes","target":114,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"rahim","family":"Words","holds":false,"observed":60,"opening":"yes","target":114,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"rahim","family":"Words","holds":true,"observed":114,"opening":"no","target":114,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"rahim","family":"Words","holds":false,"observed":60,"opening":"no","target":114,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"rahim","family":"Words","holds":true,"observed":114,"opening":"no","target":114,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"rahim","family":"Words","holds":false,"observed":60,"opening":"no","target":114,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"ism","family":"Words","holds":false,"observed":33,"opening":"yes","target":19,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"ism","family":"Words","holds":false,"observed":14,"opening":"yes","target":19,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"ism","family":"Words","holds":false,"observed":33,"opening":"yes","target":19,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"ism","family":"Words","holds":false,"observed":14,"opening":"yes","target":19,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"ism","family":"Words","holds":false,"observed":33,"opening":"no","target":19,"text":"intact","word_rule":"contains"},  {"alif":"normalized","claim":"ism","family":"Words","holds":false,"observed":14,"opening":"no","target":19,"text":"intact","word_rule":"exact"},  {"alif":"bare","claim":"ism","family":"Words","holds":false,"observed":33,"opening":"no","target":19,"text":"intact","word_rule":"contains"},  {"alif":"bare","claim":"ism","family":"Words","holds":false,"observed":14,"opening":"no","target":19,"text":"intact","word_rule":"exact"},  {"alif":"normalized","claim":"ism","family":"Words","holds":false,"observed":33,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"ism","family":"Words","holds":false,"observed":14,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"ism","family":"Words","holds":false,"observed":33,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"ism","family":"Words","holds":false,"observed":14,"opening":"yes","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"normalized","claim":"ism","family":"Words","holds":false,"observed":33,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"normalized","claim":"ism","family":"Words","holds":false,"observed":14,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"exact"},  {"alif":"bare","claim":"ism","family":"Words","holds":false,"observed":33,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"contains"},  {"alif":"bare","claim":"ism","family":"Words","holds":false,"observed":14,"opening":"no","target":19,"text":"minus_9_128_129","word_rule":"exact"} ],"suras": [ {"ayas":7,"index":1,"initials":"","name":"Al-Faatiha"},  {"ayas":286,"index":2,"initials":"الم","name":"Al-Baqara"},  {"ayas":200,"index":3,"initials":"الم","name":"Aal-i-Imraan"},  {"ayas":176,"index":4,"initials":"","name":"An-Nisaa"},  {"ayas":120,"index":5,"initials":"","name":"Al-Maaida"},  {"ayas":165,"index":6,"initials":"","name":"Al-An'aam"},  {"ayas":206,"index":7,"initials":"المص","name":"Al-A'raaf"},  {"ayas":75,"index":8,"initials":"","name":"Al-Anfaal"},  {"ayas":129,"index":9,"initials":"","name":"At-Tawba"},  {"ayas":109,"index":10,"initials":"الر","name":"Yunus"},  {"ayas":123,"index":11,"initials":"الر","name":"Hud"},  {"ayas":111,"index":12,"initials":"الر","name":"Yusuf"},  {"ayas":43,"index":13,"initials":"المر","name":"Ar-Ra'd"},  {"ayas":52,"index":14,"initials":"الر","name":"Ibrahim"},  {"ayas":99,"index":15,"initials":"الر","name":"Al-Hijr"},  {"ayas":128,"index":16,"initials":"","name":"An-Nahl"},  {"ayas":111,"index":17,"initials":"","name":"Al-Israa"},  {"ayas":110,"index":18,"initials":"","name":"Al-Kahf"},  {"ayas":98,"index":19,"initials":"كهيعص","name":"Maryam"},  {"ayas":135,"index":20,"initials":"طه","name":"Taa-Haa"},  {"ayas":112,"index":21,"initials":"","name":"Al-Anbiyaa"},  {"ayas":78,"index":22,"initials":"","name":"Al-Hajj"},  {"ayas":118,"index":23,"initials":"","name":"Al-Muminoon"},  {"ayas":64,"index":24,"initials":"","name":"An-Noor"},  {"ayas":77,"index":25,"initials":"","name":"Al-Furqaan"},  {"ayas":227,"index":26,"initials":"طسم","name":"Ash-Shu'araa"},  {"ayas":93,"index":27,"initials":"طس","name":"An-Naml"},  {"ayas":88,"index":28,"initials":"طسم","name":"Al-Qasas"},  {"ayas":69,"index":29,"initials":"الم","name":"Al-Ankaboot"},  {"ayas":60,"index":30,"initials":"الم","name":"Ar-Room"},  {"ayas":34,"index":31,"initials":"الم","name":"Luqman"},  {"ayas":30,"index":32,"initials":"الم","name":"As-Sajda"},  {"ayas":73,"index":33,"initials":"","name":"Al-Ahzaab"},  {"ayas":54,"index":34,"initials":"","name":"Saba"},  {"ayas":45,"index":35,"initials":"","name":"Faatir"},  {"ayas":83,"index":36,"initials":"يس","name":"Yaseen"},  {"ayas":182,"index":37,"initials":"","name":"As-Saaffaat"},  {"ayas":88,"index":38,"initials":"ص","name":"Saad"},  {"ayas":75,"index":39,"initials":"","name":"Az-Zumar"},  {"ayas":85,"index":40,"initials":"حم","name":"Al-Ghaafir"},  {"ayas":54,"index":41,"initials":"حم","name":"Fussilat"},  {"ayas":53,"index":42,"initials":"حمعسق","name":"Ash-Shura"},  {"ayas":89,"index":43,"initials":"حم","name":"Az-Zukhruf"},  {"ayas":59,"index":44,"initials":"حم","name":"Ad-Dukhaan"},  {"ayas":37,"index":45,"initials":"حم","name":"Al-Jaathiya"},  {"ayas":35,"index":46,"initials":"حم","name":"Al-Ahqaf"},  {"ayas":38,"index":47,"initials":"","name":"Muhammad"},  {"ayas":29,"index":48,"initials":"","name":"Al-Fath"},  {"ayas":18,"index":49,"initials":"","name":"Al-Hujuraat"},  {"ayas":45,"index":50,"initials":"ق","name":"Qaaf"},  {"ayas":60,"index":51,"initials":"","name":"Adh-Dhaariyat"},  {"ayas":49,"index":52,"initials":"","name":"At-Tur"},  {"ayas":62,"index":53,"initials":"","name":"An-Najm"},  {"ayas":55,"index":54,"initials":"","name":"Al-Qamar"},  {"ayas":78,"index":55,"initials":"","name":"Ar-Rahmaan"},  {"ayas":96,"index":56,"initials":"","name":"Al-Waaqia"},  {"ayas":29,"index":57,"initials":"","name":"Al-Hadid"},  {"ayas":22,"index":58,"initials":"","name":"Al-Mujaadila"},  {"ayas":24,"index":59,"initials":"","name":"Al-Hashr"},  {"ayas":13,"index":60,"initials":"","name":"Al-Mumtahana"},  {"ayas":14,"index":61,"initials":"","name":"As-Saff"},  {"ayas":11,"index":62,"initials":"","name":"Al-Jumu'a"},  {"ayas":11,"index":63,"initials":"","name":"Al-Munaafiqoon"},  {"ayas":18,"index":64,"initials":"","name":"At-Taghaabun"},  {"ayas":12,"index":65,"initials":"","name":"At-Talaaq"},  {"ayas":12,"index":66,"initials":"","name":"At-Tahrim"},  {"ayas":30,"index":67,"initials":"","name":"Al-Mulk"},  {"ayas":52,"index":68,"initials":"ن","name":"Al-Qalam"},  {"ayas":52,"index":69,"initials":"","name":"Al-Haaqqa"},  {"ayas":44,"index":70,"initials":"","name":"Al-Ma'aarij"},  {"ayas":28,"index":71,"initials":"","name":"Nooh"},  {"ayas":28,"index":72,"initials":"","name":"Al-Jinn"},  {"ayas":20,"index":73,"initials":"","name":"Al-Muzzammil"},  {"ayas":56,"index":74,"initials":"","name":"Al-Muddaththir"},  {"ayas":40,"index":75,"initials":"","name":"Al-Qiyaama"},  {"ayas":31,"index":76,"initials":"","name":"Al-Insaan"},  {"ayas":50,"index":77,"initials":"","name":"Al-Mursalaat"},  {"ayas":40,"index":78,"initials":"","name":"An-Naba"},  {"ayas":46,"index":79,"initials":"","name":"An-Naazi'aat"},  {"ayas":42,"index":80,"initials":"","name":"Abasa"},  {"ayas":29,"index":81,"initials":"","name":"At-Takwir"},  {"ayas":19,"index":82,"initials":"","name":"Al-Infitaar"},  {"ayas":36,"index":83,"initials":"","name":"Al-Mutaffifin"},  {"ayas":25,"index":84,"initials":"","name":"Al-Inshiqaaq"},  {"ayas":22,"index":85,"initials":"","name":"Al-Burooj"},  {"ayas":17,"index":86,"initials":"","name":"At-Taariq"},  {"ayas":19,"index":87,"initials":"","name":"Al-A'laa"},  {"ayas":26,"index":88,"initials":"","name":"Al-Ghaashiya"},  {"ayas":30,"index":89,"initials":"","name":"Al-Fajr"},  {"ayas":20,"index":90,"initials":"","name":"Al-Balad"},  {"ayas":15,"index":91,"initials":"","name":"Ash-Shams"},  {"ayas":21,"index":92,"initials":"","name":"Al-Lail"},  {"ayas":11,"index":93,"initials":"","name":"Ad-Dhuhaa"},  {"ayas":8,"index":94,"initials":"","name":"Ash-Sharh"},  {"ayas":8,"index":95,"initials":"","name":"At-Tin"},  {"ayas":19,"index":96,"initials":"","name":"Al-Alaq"},  {"ayas":5,"index":97,"initials":"","name":"Al-Qadr"},  {"ayas":8,"index":98,"initials":"","name":"Al-Bayyina"},  {"ayas":8,"index":99,"initials":"","name":"Az-Zalzala"},  {"ayas":11,"index":100,"initials":"","name":"Al-Aadiyaat"},  {"ayas":11,"index":101,"initials":"","name":"Al-Qaari'a"},  {"ayas":8,"index":102,"initials":"","name":"At-Takaathur"},  {"ayas":3,"index":103,"initials":"","name":"Al-Asr"},  {"ayas":9,"index":104,"initials":"","name":"Al-Humaza"},  {"ayas":5,"index":105,"initials":"","name":"Al-Fil"},  {"ayas":4,"index":106,"initials":"","name":"Quraish"},  {"ayas":7,"index":107,"initials":"","name":"Al-Maa'un"},  {"ayas":3,"index":108,"initials":"","name":"Al-Kawthar"},  {"ayas":6,"index":109,"initials":"","name":"Al-Kaafiroon"},  {"ayas":3,"index":110,"initials":"","name":"An-Nasr"},  {"ayas":5,"index":111,"initials":"","name":"Al-Masad"},  {"ayas":4,"index":112,"initials":"","name":"Al-Ikhlaas"},  {"ayas":5,"index":113,"initials":"","name":"Al-Falaq"},  {"ayas":6,"index":114,"initials":"","name":"An-Naas"} ]}</script>
+    <script>
+      (() => {
+        "use strict";
+        const D = JSON.parse(
+          document.getElementById("matrix-data").textContent,
+        );
+        const AX = D.axes;
+        const CONVS = [];
+        for (const text of AX.text)
+          for (const opening of AX.opening)
+            for (const alif of AX.alif)
+              for (const word_rule of AX.word_rule)
+                CONVS.push({ text, opening, alif, word_rule });
+        const key = (c) => `${c.text}|${c.opening}|${c.alif}|${c.word_rule}`;
+        const short = (c) =>
+          `${c.text === "intact" ? "I" : "M"}${c.opening === "yes" ? "Y" : "N"}${c.alif === "normalized" ? "N" : "B"}${c.word_rule === "contains" ? "C" : "E"}`;
+        const long = (c) => `${c.text}/${c.opening}/${c.alif}/${c.word_rule}`;
+        const rows = new Map();
+        for (const r of D.rows) rows.set(`${r.claim}|${key(r)}`, r);
+        const claims = D.claims;
+        const byId = new Map(claims.map((c) => [c.id, c]));
+        const families = ["All", ...new Set(claims.map((c) => c.family))];
+        const state = {
+          family: "All",
+          q: "",
+          conv: {
+            text: "intact",
+            opening: "no",
+            alif: "normalized",
+            word_rule: "contains",
+          },
+          selected: "rahim",
+          fork: "intact",
+        };
+        const $ = (sel) => document.querySelector(sel);
+        const el = (tag, attrs = {}, text = "") => {
+          const node = document.createElement(tag);
+          for (const [k, v] of Object.entries(attrs)) {
+            if (k === "class") node.className = v;
+            else if (k === "dataset") Object.assign(node.dataset, v);
+            else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+            else node.setAttribute(k, v);
+          }
+          if (text !== "") node.textContent = text;
+          return node;
+        };
+        const fmt = (n) => Number(n).toLocaleString("en-US");
+        const pct = (a, b) =>
+          b === 0 ? 0 : Math.max(0, Math.min(100, (a / b) * 100));
+
+        function filtered() {
+          const q = state.q.trim().toLowerCase();
+          return claims.filter((c) => {
+            if (state.family !== "All" && c.family !== state.family)
+              return false;
+            if (!q) return true;
+            return `${c.id} ${c.source} ${c.family}`.toLowerCase().includes(q);
+          });
+        }
+        function rowFor(id, conv = state.conv) {
+          return rows.get(`${id}|${key(conv)}`);
+        }
+        function buildControls() {
+          const fam = $("#families");
+          fam.replaceChildren();
+          for (const f of families) {
+            const b = el(
+              "button",
+              {
+                class: `tab${f === state.family ? " active" : ""}`,
+                type: "button",
+              },
+              f,
+            );
+            b.addEventListener("click", () => {
+              state.family = f;
+              buildControls();
+              renderAll();
+            });
+            fam.append(b);
+          }
+          for (const [id, values, prop] of [
+            ["#text", AX.text, "text"],
+            ["#opening", AX.opening, "opening"],
+            ["#alif", AX.alif, "alif"],
+            ["#word-rule", AX.word_rule, "word_rule"],
+          ]) {
+            const sel = $(id);
+            sel.replaceChildren(
+              ...values.map((v) => el("option", { value: v }, v)),
+            );
+            sel.value = state.conv[prop];
+            sel.addEventListener("change", () => {
+              state.conv[prop] = sel.value;
+              renderAll();
+            });
+          }
+        }
+
+        function renderStats() {
+          const pass = claims.filter((c) => rowFor(c.id)?.holds).length;
+          const stats = [
+            [claims.length, "claims"],
+            [D.rows.length, "convention rows"],
+            [D.suras.length, "suras"],
+            [`${pass}/${claims.length}`, "hold here"],
+          ];
+          $("#stats").replaceChildren(
+            ...stats.map(([n, label]) => {
+              const d = el("div");
+              d.append(el("dt", {}, label), el("dd", {}, String(n)));
+              return d;
+            }),
+          );
+          $("#convention-note").textContent = long(state.conv);
+        }
+
+        function renderHeatmap() {
+          const table = $("#heatmap");
+          const head = el("tr");
+          head.append(el("th", { class: "claim-col" }, "Claim"));
+          for (const c of CONVS)
+            head.append(el("th", { title: long(c) }, short(c)));
+          const tbody = el("tbody");
+          for (const claim of filtered()) {
+            const tr = el("tr");
+            const name = el("td", { class: "claim-col" });
+            name.append(
+              el("b", {}, claim.source),
+              el("span", {}, `${claim.id}/${claim.family}`),
+            );
+            tr.append(name);
+            for (const c of CONVS) {
+              const r = rowFor(claim.id, c);
+              const cell = el("button", {
+                class: `cell${r?.holds ? " hit" : ""}${key(c) === key(state.conv) ? " selected" : ""}`,
+                type: "button",
+                "aria-label": `${claim.id}, ${long(c)}, ${r?.holds ? "holds" : "does not hold"}`,
+              });
+              cell.addEventListener("click", () => {
+                state.conv = { ...c };
+                state.selected = claim.id;
+                renderAll();
+                if (window.innerWidth <= 980)
+                  document
+                    .querySelector(".detail-panel")
+                    .scrollIntoView({ block: "start" });
+              });
+              const td = el("td");
+              td.append(cell);
+              tr.append(td);
+            }
+            tbody.append(tr);
+          }
+          table.replaceChildren(el("thead", {}, ""), tbody);
+          table.querySelector("thead").append(head);
+        }
+
+        function verdict(r) {
+          return el(
+            "span",
+            { class: `verdict ${r.holds ? "pass" : "fail"}` },
+            r.holds ? "holds" : "miss",
+          );
+        }
+
+        function renderCards() {
+          const list = filtered();
+          $("#cards-count").textContent =
+            `${list.length} of ${claims.length} shown`;
+          const cards = list.map((claim) => {
+            const r = rowFor(claim.id);
+            const row = el("button", {
+              class: `claim-row${claim.id === state.selected ? " selected" : ""}`,
+              type: "button",
+            });
+            row.append(
+              el("span", { class: "family" }, claim.family),
+              el("span", { class: "source" }, claim.source),
+              (() => {
+                const s = el("span", { class: "numbers" });
+                s.append(
+                  el("b", {}, fmt(r.observed)),
+                  el("span", {}, `/${fmt(r.target)}`),
+                );
+                return s;
+              })(),
+              verdict(r),
+            );
+            row.addEventListener("click", () => {
+              state.selected = claim.id;
+              renderAll();
+            });
+            return row;
+          });
+          $("#cards").replaceChildren(...cards);
+        }
+
+        function renderDetail() {
+          const claim = byId.get(state.selected);
+          const r = rowFor(state.selected);
+          $("#detail-id").textContent = claim.id;
+          const box = $("#detail");
+          box.replaceChildren();
+          box.append(el("h3", {}, claim.source));
+          const grid = el("div", { class: "detail-grid" });
+          for (const [label, value] of [
+            ["Observed", fmt(r.observed)],
+            ["Target", fmt(r.target)],
+            [
+              "Delta",
+              `${r.observed - r.target > 0 ? "+" : ""}${fmt(r.observed - r.target)}`,
+            ],
+            ["Remainder", r.observed % 19],
+          ]) {
+            const d = el("div");
+            d.append(el("span", {}, label), el("b", {}, value));
+            grid.append(d);
+          }
+          box.append(
+            grid,
+            el("p", { class: "fine" }, `Convention: ${long(state.conv)}`),
+          );
+          box.append(verdict(r));
+          const rem = r.observed % 19;
+          const ticks = [];
+          for (let i = 0; i < 19; i++) {
+            const cls = `tick${i < rem ? " filled" : ""}${rem > 0 && i === rem ? " mark" : ""}`;
+            ticks.push(el("span", { class: cls }));
+          }
+          $("#ring").replaceChildren(...ticks);
+          $("#tick-label").textContent = `${rem}/19 remainder`;
+        }
+
+        function renderSuras() {
+          const grid = $("#sura-grid");
+          const cells = D.suras.map((s) => {
+            const m = s.ayas % 19;
+            const b = el(
+              "button",
+              {
+                class: `sura${m === 0 ? " div19" : ""}${s.initials ? " initial" : ""}`,
+                type: "button",
+                "aria-label": `Sura ${s.index}, ${s.name}, ${s.ayas} verses`,
+                tabindex: s.index === 1 ? "0" : "-1",
+              },
+              String(s.index),
+            );
+            b.addEventListener("click", () => {
+              $("#sura-note").textContent =
+                `${s.index}. ${s.name}/${s.ayas} verses/${s.ayas} mod 19 = ${m}${s.initials ? `/initials ${s.initials}` : ""}`;
+            });
+            return b;
+          });
+          grid.replaceChildren(...cells);
+          grid.addEventListener("keydown", (e) => {
+            const items = [...grid.children];
+            const i = items.indexOf(document.activeElement);
+            if (i < 0) return;
+            const move = {
+              ArrowRight: 1,
+              ArrowLeft: -1,
+              ArrowDown: 19,
+              ArrowUp: -19,
+            }[e.key];
+            const j =
+              move !== undefined
+                ? i + move
+                : e.key === "Home"
+                  ? 0
+                  : e.key === "End"
+                    ? items.length - 1
+                    : -1;
+            if (j < 0 || j >= items.length) return;
+            e.preventDefault();
+            items.forEach((c, k) => (c.tabIndex = k === j ? 0 : -1));
+            items[j].focus();
+          });
+        }
+
+        function bar(label, value, max, target) {
+          const row = el("div", { class: "bar-row" });
+          const head = el("div", { class: "bar-head" });
+          head.append(el("span", {}, label), el("b", {}, fmt(value)));
+          const track = el("div", { class: "bar-track" });
+          const fill = el("div", { class: "bar-fill" });
+          fill.style.transform = `scaleX(${pct(value, max) / 100})`;
+          track.append(fill);
+          if (target !== undefined) {
+            const mark = el("div", {
+              class: "bar-target",
+            });
+            mark.style.left = `${pct(target, max)}%`;
+            track.append(mark);
+            row.append(
+              head,
+              track,
+              el(
+                "div",
+                { class: "bar-note" },
+                `target ${fmt(target)}/${value === target ? "exact" : `${value > target ? "+" : ""}${fmt(value - target)}`}`,
+              ),
+            );
+          } else {
+            row.append(head, track);
+          }
+          return row;
+        }
+
+        function renderFork() {
+          const side = state.fork;
+          const f = D.fork;
+          $("#fork-intact").classList.toggle("active", side === "intact");
+          $("#fork-minus").classList.toggle("active", side === "minus");
+          const rahim = f.rahim[side],
+            allah = f.allah[side];
+          const bars = [
+            ["Rahim", rahim, 120, 114],
+            ["Allah", allah, 2800, 2698],
+          ];
+          $("#fork-bars").replaceChildren(
+            ...bars.map(([label, value, max, target]) =>
+              bar(label, value, max, target),
+            ),
+          );
+          $("#fork-note").textContent =
+            side === "intact"
+              ? "Intact text gives Rahim 115 against a target of 114 and Allah 2,708 against 2,698."
+              : "Minus 9:128-129 gives Rahim 114, on target, and Allah 2,707, 9 over.";
+        }
+
+        function renderQaf() {
+          const values = [
+            ["Sura 42", 57],
+            ["Sura 50", 57],
+            ["Total", 114],
+          ];
+          $("#qaf-bars").replaceChildren(
+            ...values.map(([label, value]) => bar(label, value, 114)),
+          );
+        }
+
+        function syncHash() {
+          const params = new URLSearchParams({
+            claim: state.selected,
+            text: state.conv.text,
+            opening: state.conv.opening,
+            alif: state.conv.alif,
+            word_rule: state.conv.word_rule,
+            q: state.q,
+            fork: state.fork,
+            theme: document.documentElement.dataset.theme,
+          });
+          history.replaceState(null, "", `#${params}`);
+        }
+
+        function renderAll() {
+          renderStats();
+          renderHeatmap();
+          renderCards();
+          renderDetail();
+          syncHash();
+        }
+
+        $("#fork-intact").addEventListener("click", () => {
+          state.fork = "intact";
+          renderFork();
+          syncHash();
+        });
+        $("#fork-minus").addEventListener("click", () => {
+          state.fork = "minus";
+          renderFork();
+          syncHash();
+        });
+        $("#search").addEventListener("input", (e) => {
+          state.q = e.target.value;
+          renderAll();
+        });
+        $("#theme").addEventListener("click", () => {
+          const dark = document.documentElement.dataset.theme === "dark";
+          document.documentElement.dataset.theme = dark ? "light" : "dark";
+          $("#theme").textContent = dark ? "Dark" : "Light";
+          syncHash();
+        });
+
+        {
+          const params = new URLSearchParams(location.hash.slice(1));
+          const pick = (name, valid, fallback) =>
+            valid.includes(params.get(name)) ? params.get(name) : fallback;
+          if (byId.has(params.get("claim")))
+            state.selected = params.get("claim");
+          state.conv.text = pick("text", AX.text, state.conv.text);
+          state.conv.opening = pick("opening", AX.opening, state.conv.opening);
+          state.conv.alif = pick("alif", AX.alif, state.conv.alif);
+          state.conv.word_rule = pick(
+            "word_rule",
+            AX.word_rule,
+            state.conv.word_rule,
+          );
+          state.fork = pick("fork", ["intact", "minus"], state.fork);
+          if (params.get("theme") === "dark") {
+            document.documentElement.dataset.theme = "dark";
+            $("#theme").textContent = "Light";
+          }
+          if (params.get("q")) {
+            state.q = params.get("q");
+            $("#search").value = state.q;
+          }
+        }
+        buildControls();
+        renderSuras();
+        renderFork();
+        renderQaf();
+        renderAll();
+      })();
+    </script>
+  </body>
+</html>

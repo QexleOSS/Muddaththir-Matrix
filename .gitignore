@@ -1,0 +1,10 @@
+quran.pl
+claims.pl
+data/quran-simple-clean.txt
+data/matrix.json
+__pycache__
+*.pyc
+hardware/*.hex
+hardware/sim
+proof/*.olean
+proof/*.ilean

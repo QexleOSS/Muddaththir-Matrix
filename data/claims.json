@@ -1,0 +1,292 @@
+{
+  "source": "Tanzil Quran Text, Simple Clean 1.1, Hafs numbering",
+  "initials": {
+    "2": { "arabic": "الم", "label": "ALM" },
+    "3": { "arabic": "الم", "label": "ALM" },
+    "7": { "arabic": "المص", "label": "ALMS" },
+    "10": { "arabic": "الر", "label": "ALR" },
+    "11": { "arabic": "الر", "label": "ALR" },
+    "12": { "arabic": "الر", "label": "ALR" },
+    "13": { "arabic": "المر", "label": "ALMR" },
+    "14": { "arabic": "الر", "label": "ALR" },
+    "15": { "arabic": "الر", "label": "ALR" },
+    "19": { "arabic": "كهيعص", "label": "KHYAS" },
+    "20": { "arabic": "طه", "label": "TH" },
+    "26": { "arabic": "طسم", "label": "TSM" },
+    "27": { "arabic": "طس", "label": "TS" },
+    "28": { "arabic": "طسم", "label": "TSM" },
+    "29": { "arabic": "الم", "label": "ALM" },
+    "30": { "arabic": "الم", "label": "ALM" },
+    "31": { "arabic": "الم", "label": "ALM" },
+    "32": { "arabic": "الم", "label": "ALM" },
+    "36": { "arabic": "يس", "label": "YS" },
+    "38": { "arabic": "ص", "label": "S" },
+    "40": { "arabic": "حم", "label": "HM" },
+    "41": { "arabic": "حم", "label": "HM" },
+    "42": { "arabic": "حمعسق", "label": "HMASQ" },
+    "43": { "arabic": "حم", "label": "HM" },
+    "44": { "arabic": "حم", "label": "HM" },
+    "45": { "arabic": "حم", "label": "HM" },
+    "46": { "arabic": "حم", "label": "HM" },
+    "50": { "arabic": "ق", "label": "Q" },
+    "68": { "arabic": "ن", "label": "N" }
+  },
+  "claims": [
+    {
+      "id": "basmala_letters",
+      "family": "Structure",
+      "scope": { "kind": "basmala" },
+      "metric": { "kind": "basmala_letters" },
+      "target": 19,
+      "source": "Basmala has 19 letters"
+    },
+    {
+      "id": "suras",
+      "family": "Structure",
+      "scope": { "kind": "quran" },
+      "metric": { "kind": "suras" },
+      "target": 114,
+      "source": "114 suras = 19×6"
+    },
+    {
+      "id": "basmala_count",
+      "family": "Structure",
+      "scope": { "kind": "quran" },
+      "metric": { "kind": "basmala_occurrences" },
+      "target": 114,
+      "source": "114 basmalas = 19×6"
+    },
+    {
+      "id": "gap_9_27",
+      "family": "Structure",
+      "scope": { "kind": "quran" },
+      "metric": { "kind": "gap_sum" },
+      "target": 342,
+      "source": "Sura numbers 9–27 sum to 342 = 19×18"
+    },
+    {
+      "id": "sura96_verses",
+      "family": "Revelation",
+      "scope": { "kind": "sura", "n": 96 },
+      "metric": { "kind": "verses" },
+      "target": 19,
+      "source": "Sura 96 has 19 verses"
+    },
+    {
+      "id": "sura96_letters",
+      "family": "Revelation",
+      "scope": { "kind": "sura", "n": 96 },
+      "metric": { "kind": "letters" },
+      "target": 285,
+      "source": "Sura 96 has 285 letters"
+    },
+    {
+      "id": "first_rev_words",
+      "family": "Revelation",
+      "scope": { "kind": "verses", "sura": 96, "from": 1, "to": 5 },
+      "metric": { "kind": "words" },
+      "target": 19,
+      "source": "96:1–5 has 19 words"
+    },
+    {
+      "id": "first_rev_letters",
+      "family": "Revelation",
+      "scope": { "kind": "verses", "sura": 96, "from": 1, "to": 5 },
+      "metric": { "kind": "letters" },
+      "target": 76,
+      "source": "96:1–5 has 76 letters"
+    },
+    {
+      "id": "sura110_words",
+      "family": "Revelation",
+      "scope": { "kind": "sura", "n": 110 },
+      "metric": { "kind": "words" },
+      "target": 19,
+      "source": "Sura 110 has 19 words"
+    },
+    {
+      "id": "sura110_first_letters",
+      "family": "Revelation",
+      "scope": { "kind": "verses", "sura": 110, "from": 1, "to": 1 },
+      "metric": { "kind": "letters" },
+      "target": 19,
+      "source": "110:1 has 19 letters"
+    },
+    {
+      "id": "alm_2",
+      "family": "Initials",
+      "scope": { "kind": "sura", "n": 2 },
+      "metric": { "kind": "initials" },
+      "target": 9899,
+      "source": "Sura 2 ALM = 9,899 = 19×521"
+    },
+    {
+      "id": "alm_3",
+      "family": "Initials",
+      "scope": { "kind": "sura", "n": 3 },
+      "metric": { "kind": "initials" },
+      "target": 5662,
+      "source": "Sura 3 ALM = 5,662 = 19×298"
+    },
+    {
+      "id": "alms_7",
+      "family": "Initials",
+      "scope": { "kind": "sura", "n": 7 },
+      "metric": { "kind": "initials" },
+      "target": 5320,
+      "source": "Sura 7 ALMS = 5,320 = 19×280"
+    },
+    {
+      "id": "alr_10",
+      "family": "Initials",
+      "scope": { "kind": "sura", "n": 10 },
+      "metric": { "kind": "initials" },
+      "target": 2489,
+      "source": "Sura 10 ALR = 2,489 = 19×131"
+    },
+    {
+      "id": "alr_11",
+      "family": "Initials",
+      "scope": { "kind": "sura", "n": 11 },
+      "metric": { "kind": "initials" },
+      "target": 2489,
+      "source": "Sura 11 ALR = 2,489 = 19×131"
+    },
+    {
+      "id": "alr_12",
+      "family": "Initials",
+      "scope": { "kind": "sura", "n": 12 },
+      "metric": { "kind": "initials" },
+      "target": 2375,
+      "source": "Sura 12 ALR = 2,375 = 19×125"
+    },
+    {
+      "id": "almr_13",
+      "family": "Initials",
+      "scope": { "kind": "sura", "n": 13 },
+      "metric": { "kind": "initials" },
+      "target": 1482,
+      "source": "Sura 13 ALMR = 1,482 = 19×78"
+    },
+    {
+      "id": "alr_14",
+      "family": "Initials",
+      "scope": { "kind": "sura", "n": 14 },
+      "metric": { "kind": "initials" },
+      "target": 1197,
+      "source": "Sura 14 ALR = 1,197 = 19×63"
+    },
+    {
+      "id": "alr_15",
+      "family": "Initials",
+      "scope": { "kind": "sura", "n": 15 },
+      "metric": { "kind": "initials" },
+      "target": 912,
+      "source": "Sura 15 ALR = 912 = 19×48"
+    },
+    {
+      "id": "khyas_19",
+      "family": "Initials",
+      "scope": { "kind": "sura", "n": 19 },
+      "metric": { "kind": "initials" },
+      "target": 798,
+      "source": "Sura 19 KHYAS = 798 = 19×42"
+    },
+    {
+      "id": "alm_29",
+      "family": "Initials",
+      "scope": { "kind": "sura", "n": 29 },
+      "metric": { "kind": "initials" },
+      "target": 1672,
+      "source": "Sura 29 ALM = 1,672 = 19×88"
+    },
+    {
+      "id": "alm_30",
+      "family": "Initials",
+      "scope": { "kind": "sura", "n": 30 },
+      "metric": { "kind": "initials" },
+      "target": 1254,
+      "source": "Sura 30 ALM = 1,254 = 19×66"
+    },
+    {
+      "id": "alm_31",
+      "family": "Initials",
+      "scope": { "kind": "sura", "n": 31 },
+      "metric": { "kind": "initials" },
+      "target": 817,
+      "source": "Sura 31 ALM = 817 = 19×43"
+    },
+    {
+      "id": "alm_32",
+      "family": "Initials",
+      "scope": { "kind": "sura", "n": 32 },
+      "metric": { "kind": "initials" },
+      "target": 570,
+      "source": "Sura 32 ALM = 570 = 19×30"
+    },
+    {
+      "id": "ys_36",
+      "family": "Initials",
+      "scope": { "kind": "sura", "n": 36 },
+      "metric": { "kind": "initials" },
+      "target": 285,
+      "source": "Sura 36 YS = 285 = 19×15"
+    },
+    {
+      "id": "qaf_50",
+      "family": "Letters",
+      "scope": { "kind": "sura", "n": 50 },
+      "metric": { "kind": "letter", "char": "ق" },
+      "target": 57,
+      "source": "Sura 50 has 57 Qaf = 19×3"
+    },
+    {
+      "id": "qaf_42",
+      "family": "Letters",
+      "scope": { "kind": "sura", "n": 42 },
+      "metric": { "kind": "letter", "char": "ق" },
+      "target": 57,
+      "source": "Sura 42 has 57 Qaf = 19×3"
+    },
+    {
+      "id": "nun_68",
+      "family": "Letters",
+      "scope": { "kind": "sura", "n": 68 },
+      "metric": { "kind": "letter", "char": "ن" },
+      "target": 133,
+      "source": "Sura 68 has 133 Nun = 19×7"
+    },
+    {
+      "id": "allah",
+      "family": "Words",
+      "scope": { "kind": "quran" },
+      "metric": { "kind": "word", "fragment": "لله" },
+      "target": 2698,
+      "source": "Allah = 2,698 = 19×142"
+    },
+    {
+      "id": "rahman",
+      "family": "Words",
+      "scope": { "kind": "quran" },
+      "metric": { "kind": "word", "fragment": "رحمن" },
+      "target": 57,
+      "source": "Al-Rahman = 57 = 19×3"
+    },
+    {
+      "id": "rahim",
+      "family": "Words",
+      "scope": { "kind": "quran" },
+      "metric": { "kind": "word", "fragment": "رحيم" },
+      "target": 114,
+      "source": "Al-Raheem = 114 = 19×6"
+    },
+    {
+      "id": "ism",
+      "family": "Words",
+      "scope": { "kind": "quran" },
+      "metric": { "kind": "word", "fragment": "اسم" },
+      "target": 19,
+      "source": "Ism = 19"
+    }
+  ]
+}

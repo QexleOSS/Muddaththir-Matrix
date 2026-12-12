@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y swi-prolog iverilog
+      - name: Export
+        run: perl export.pl
+      - name: Python verifier
+        run: python3 verify.py
+      - name: Tests
+        run: python3 -m unittest discover -s tests
+      - name: Prolog report
+        run: swipl -q -g main -t halt matrix.pl
+      - name: Matrix JSON
+        run: swipl -q -g write_matrix_json -t halt matrix.pl
+      - name: Build HTML
+        run: python3 sync_matrix.py && python3 sync_matrix.py --check
+      - name: Hardware
+        run: sh hardware/run.sh
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Lean 4
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate and check proof
+        run: |
+          python3 proof/gen_lean.py
+          lean proof/Proof.lean
