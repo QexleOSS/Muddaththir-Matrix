@@ -6,13 +6,15 @@ module tb_counter;
   reg rst = 1;
   reg valid = 0;
   reg [15:0] code = 0;
+  reg [15:0] match_code = 0;
 
   wire [15:0] count_all;
-  wire [15:0] count_qaf;
+  wire [15:0] count_match;
 
   reg [1023:0] path;
   reg [1023:0] tag;
   integer expected;
+  integer match_arg;
   integer n;
   integer all_mode;
   integer i;
@@ -22,22 +24,23 @@ module tb_counter;
   counter #(
       .COUNT_ALL(1)
   ) dut_all (
-      .clk  (clk),
-      .rst  (rst),
-      .valid(valid),
-      .code (code),
-      .count(count_all)
+      .clk       (clk),
+      .rst       (rst),
+      .valid     (valid),
+      .code      (code),
+      .match_code(match_code),
+      .count     (count_all)
   );
 
   counter #(
-      .MATCH(16'h0642),
       .COUNT_ALL(0)
-  ) dut_qaf (
-      .clk  (clk),
-      .rst  (rst),
-      .valid(valid),
-      .code (code),
-      .count(count_qaf)
+  ) dut_match (
+      .clk       (clk),
+      .rst       (rst),
+      .valid     (valid),
+      .code      (code),
+      .match_code(match_code),
+      .count     (count_match)
   );
 
   always #5 clk = ~clk;
@@ -48,6 +51,8 @@ module tb_counter;
       $finish;
     end
     if (!$value$plusargs("EXPECT=%d", expected)) expected = 0;
+    if (!$value$plusargs("MATCH=%d", match_arg)) match_arg = 0;
+    match_code = match_arg[15:0];
     if (!$value$plusargs("N=%d", n)) n = 0;
     if (!$value$plusargs("ALL=%d", all_mode)) all_mode = 0;
     if (!$value$plusargs("LABEL=%s", tag)) tag = "test";
@@ -74,8 +79,8 @@ module tb_counter;
     @(posedge clk);
     #1;
 
-    $display("%0s: count=%0d expect=%0d", tag, all_mode ? count_all : count_qaf, expected);
-    if ((all_mode ? count_all : count_qaf) !== expected) begin
+    $display("%0s: count=%0d expect=%0d", tag, all_mode ? count_all : count_match, expected);
+    if ((all_mode ? count_all : count_match) !== expected) begin
       $display("FAIL");
       $fatal(1);
     end

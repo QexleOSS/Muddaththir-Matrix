@@ -1,6 +1,6 @@
 .PHONY: check export test prolog matrix html hardware fetch clean
 
-check: export test prolog matrix html
+check: export test prolog matrix html hardware
 
 export:
 	perl export.pl
@@ -19,14 +19,15 @@ html: matrix
 	python3 sync_matrix.py
 	python3 sync_matrix.py --check
 
-hardware:
-	nix-shell -p iverilog --run "sh hardware/run.sh"
-	nix-shell -p lean --run "lean proof/Proof.lean"
+hardware: export
+	sh hardware/run.sh
+	python3 proof/gen_lean.py
+	lean proof/Proof.lean
 
 fetch:
 	sh data/fetch.sh
 
 clean:
-	rm -f quran.pl claims.pl data/matrix.json index.html
+	rm -f quran.pl claims.pl data/matrix.json index.html data/verses.json
 	rm -f hardware/*.hex hardware/sim
 	rm -f proof/*.olean proof/*.ilean

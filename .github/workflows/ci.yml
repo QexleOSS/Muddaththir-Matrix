@@ -43,6 +43,8 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
           sh elan-init.sh -y --default-toolchain leanprover/lean4:v4.35.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Export
+        run: perl export.pl
       - name: Generate and check proof
         run: |
           python3 proof/gen_lean.py

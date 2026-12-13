@@ -23,9 +23,11 @@ def write_hex(path: Path, chars: list[str]) -> None:
 
 def main() -> None:
     c = verify.load_corpus()
-    write_hex(HERE / "basmala.hex", letters(verify.BASMALA))
-    write_hex(HERE / "sura50.hex", letters(verify.sura_text(c, 50, opening=False)))
-    write_hex(HERE / "sura42.hex", letters(verify.sura_text(c, 42, opening=False)))
+    for claim in verify.gated_claims():
+        write_hex(
+            HERE / f"{claim['id']}.hex",
+            letters(verify.gated_claim_text(c, claim)),
+        )
 
 
 if __name__ == "__main__":

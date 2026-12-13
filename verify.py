@@ -145,11 +145,7 @@ def _load_raw(text_path: Path = DEFAULT_TEXT, meta_path: Path = DEFAULT_META) ->
     assert pos == N_VERSES
     assert prefixed == set(range(2, N_SURAS + 1)) - {9}, sorted(prefixed)
 
-    c = Corpus(suras, tnames, prefixed)
-    # Data self-checks: a corrupted corpus stops the run at the first mismatch.
-    assert len(letters(BASMALA)) == 19
-    assert rasm(c.text()).count(rasm(BASMALA)) == 2  # 1:1 and 27:30
-    return c
+    return _finish(Corpus(suras, tnames, prefixed))
 
 
 def sura_text(c: Corpus, n: int, opening: bool = True) -> str:
