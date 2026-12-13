@@ -5,9 +5,11 @@ This harness tests each published count against the text in front of it. It
 settles nothing about prophethood or revelation. Given a text and counting
 rules, it reports whether the counts hold.
 
-The default corpus is Tanzil's Simple Clean text (Hafs numbering, 6236
-numbered verses). Pass a different Tanzil-format text with --text to test
-edition sensitivity; see README.md.
+The default corpus is Perl's export (data/verses.json, from Tanzil's
+Simple Clean text, Hafs numbering, 6236 numbered verses). export.pl parses
+the Tanzil text once. Pass a different Tanzil-format text with --text to
+test edition sensitivity; that raw path serves alternate editions.
+See README.md.
 """
 
 from __future__ import annotations
@@ -25,6 +27,7 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 DEFAULT_TEXT = DATA / "quran-simple-clean.txt.gz"
 DEFAULT_META = DATA / "suras.tsv"
+VERSES_JSON = DATA / "verses.json"
 BASMALA = "بسم الله الرحمن الرحيم"
 N_SURAS = 114
 N_VERSES = 6236
@@ -84,9 +87,36 @@ class Corpus:
         return " ".join(parts)
 
 
-def load_corpus(
-    text_path: Path = DEFAULT_TEXT, meta_path: Path = DEFAULT_META
-) -> Corpus:
+def _finish(c: Corpus) -> Corpus:
+    # Data self-checks: a corrupted corpus stops the run at the first mismatch.
+    assert len(letters(BASMALA)) == 19
+    assert rasm(c.text()).count(rasm(BASMALA)) == 2  # 1:1 and 27:30
+    return c
+
+
+def load_exported(path: Path = VERSES_JSON) -> Corpus:
+    """Load the default corpus from Perl's export.pl output (data/verses.json)."""
+    if not path.exists():
+        raise FileNotFoundError(f"{path} missing; run: perl export.pl")
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    suras = [[]] + [list(v) for v in doc["suras"][1:]]
+    assert len(suras) - 1 == N_SURAS, len(suras) - 1
+    assert sum(len(s) for s in suras[1:]) == N_VERSES
+    prefixed = {int(n) for n in doc["prefixed"]}
+    assert prefixed == set(range(2, N_SURAS + 1)) - {9}, sorted(prefixed)
+    tnames = {int(k): v for k, v in doc["tnames"].items()}
+    return _finish(Corpus(suras, tnames, prefixed))
+
+
+def load_corpus(text_path: Path | None = None, meta_path: Path | None = None) -> Corpus:
+    """Load the corpus. With no paths, read Perl's exported verses.json.
+    With paths, raw-parse an alternate Tanzil-format edition (--text)."""
+    if text_path is None and meta_path is None:
+        return load_exported()
+    return _load_raw(text_path or DEFAULT_TEXT, meta_path or DEFAULT_META)
+
+
+def _load_raw(text_path: Path = DEFAULT_TEXT, meta_path: Path = DEFAULT_META) -> Corpus:
     meta = [line.split("\t") for line in read_lines(meta_path)]
     assert meta[0] == ["index", "ayas", "start", "tname"], meta[0]
     rows = [(int(a), int(b), int(c), d) for a, b, c, d in meta[1:] if a]
@@ -205,6 +235,39 @@ def measure(c: Corpus, scope: dict, metric: dict) -> int:
     raise ValueError(f"unknown metric: {metric}")
 
 
+# Structural letter claims gated by the Verilog counter and the Lean proof.
+# Each claim here uses a letter-count metric and passes on the reference
+# text. Word and initials metrics need token/set logic that a letter
+# counter cannot express. The other letter claims fail their targets on
+# Tanzil. Python reports those claims and Prolog searches the conventions
+# for them. A gate on a failed target would fail every build. The
+# generators read each expected count from the claim target. A corpus
+# change that moves a count fails the hardware/proof step.
+GATED_CLAIM_IDS = (
+    "basmala_letters",
+    "qaf_50",
+    "qaf_42",
+    "sura110_first_letters",
+)
+
+
+def gated_claims() -> list[dict]:
+    by_id = {c["id"]: c for c in CLAIMS}
+    return [by_id[i] for i in GATED_CLAIM_IDS]
+
+
+def gated_claim_text(c: Corpus, claim: dict) -> str:
+    """Scope text for a gated claim, under the reference convention."""
+    kind = claim["metric"]["kind"]
+    if kind == "basmala_letters":
+        return BASMALA
+    if kind == "letters":
+        return scope_text(c, claim["scope"], opening=False)
+    if kind == "letter":
+        return scope_text(c, claim["scope"], opening=True)
+    raise ValueError(f"claim {claim['id']} is not a gated letter claim")
+
+
 def claim_rows(c: Corpus) -> list[Row]:
     rows: list[Row] = []
     for claim in CLAIMS:
@@ -247,12 +310,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--text",
         type=Path,
-        default=DEFAULT_TEXT,
-        help="Tanzil-format text (.txt or .txt.gz)",
+        default=None,
+        help="alternate Tanzil-format text (.txt or .txt.gz); default is "
+        "Perl's data/verses.json export",
     )
-    parser.add_argument(
-        "--meta", type=Path, default=DEFAULT_META, help="suras.tsv metadata"
-    )
+    parser.add_argument("--meta", type=Path, default=None, help="suras.tsv metadata")
     parser.add_argument(
         "--strict", action="store_true", help="exit 1 if any checked claim fails"
     )
@@ -262,7 +324,8 @@ def main(argv: list[str] | None = None) -> int:
     rows = claim_rows(c)
 
     print("Quran 19 pattern: claim matrix")
-    print(f"Corpus: {args.text.name} ({N_VERSES:,} numbered verses, {N_SURAS} suras)")
+    corpus_name = args.text.name if args.text else VERSES_JSON.name
+    print(f"Corpus: {corpus_name} ({N_VERSES:,} numbered verses, {N_SURAS} suras)")
     print(
         "Reference convention: intact text; initials and single-letter claims include"
     )

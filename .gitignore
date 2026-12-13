@@ -2,6 +2,7 @@ quran.pl
 claims.pl
 data/quran-simple-clean.txt
 data/matrix.json
+data/verses.json
 __pycache__
 *.pyc
 hardware/*.hex

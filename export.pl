@@ -3,15 +3,18 @@ use strict;
 use warnings;
 use utf8;
 use FindBin  qw($Bin);
-use JSON::PP qw(decode_json);
+use JSON::PP qw(decode_json encode_json);
 
-# Perl exporter: write the Prolog corpus and claim facts used by matrix.pl.
+# Perl exporter: sole default corpus parser. Writes quran.pl and claims.pl
+# for matrix.pl, plus data/verses.json for Python and the Verilog/Lean
+# generators.
 
 my $root        = $Bin;
 my $data        = "$root/data";
 my $tsv         = "$data/suras.tsv";
 my $gz          = "$data/quran-simple-clean.txt.gz";
 my $out         = "$root/quran.pl";
+my $verses_out  = "$data/verses.json";
 my $claims_json = "$data/claims.json";
 my $claims_out  = "$root/claims.pl";
 my $basmala     = 'بسم الله الرحمن الرحيم';
@@ -25,6 +28,22 @@ while (<$tf>) {
     push @rows, [ $idx, $ayas, $start, $tname ];
 }
 close $tf or die "close $tsv: $!";
+
+die "expected 114 suras, got " . scalar(@rows) unless @rows == 114;
+my $total_ayas = 0;
+$total_ayas += $_->[1] for @rows;
+die "expected 6236 verses, got $total_ayas" unless $total_ayas == 6236;
+my $expected_idx = 1;
+my $expected_pos = 0;
+for my $r (@rows) {
+    my ( $idx, $ayas, $start ) = @$r;
+    die "sura index out of order: $idx"       unless $idx == $expected_idx++;
+    die "start offset mismatch for sura $idx" unless $start == $expected_pos;
+    die "nonpositive ayas for sura $idx"      unless $ayas > 0;
+    $expected_pos += $ayas;
+}
+my %tnames;
+$tnames{ $_->[0] } = $_->[3] for @rows;
 
 open my $gf, '-|', 'gzip', '-dc', $gz or die "gzip -dc $gz: $!";
 binmode $gf, ':encoding(UTF-8)';
@@ -46,8 +65,10 @@ for my $r (@rows) {
 print $of "\n";
 
 my @prefixed;
+my @verses_json = ( [] );
 for my $r (@rows) {
     my ( $idx, $ayas, $start, $tname ) = @$r;
+    my @surah_verses;
     for my $j ( 0 .. $ayas - 1 ) {
         my $text = $lines[ $start + $j ];
         $text =~ s/\p{Mn}//g;
@@ -62,14 +83,26 @@ for my $r (@rows) {
             push @prefixed, $idx;
         }
         print $of "verse($idx, " . ( $j + 1 ) . ", " . quote($text) . ").\n";
+        push @surah_verses, $text;
     }
+    push @verses_json, \@surah_verses;
 }
+
+my @expected_prefixed = grep { $_ != 9 } 2 .. 114;
+die "prefixed suras mismatch: @prefixed"
+  unless "@prefixed" eq "@expected_prefixed";
 
 print $of "\n";
 print $of "basmala_prefixed($_).\n" for @prefixed;
 close $of or die "close $out: $!";
 
 print "wrote $out\n";
+
+open my $vf, '>:raw', $verses_out or die "open $verses_out: $!";
+print $vf encode_json(
+    { tnames => \%tnames, prefixed => \@prefixed, suras => \@verses_json } );
+close $vf or die "close $verses_out: $!";
+print "wrote $verses_out\n";
 
 open my $jf, '<:raw', $claims_json or die "open $claims_json: $!";
 my $claims_bytes = do { local $/; <$jf> };
