@@ -17,8 +17,11 @@ SCRIPT = re.compile(
 
 
 def render(page: str) -> str:
-    matrix = MATRIX.read_text(encoding="utf-8")
-    json.loads(matrix)
+    matrix = json.dumps(
+        json.loads(MATRIX.read_text(encoding="utf-8")),
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
     if "</script" in matrix.lower():
         raise SystemExit("matrix.json contains a script close tag")
     html, count = SCRIPT.subn(lambda m: m.group(1) + matrix + m.group(2), page)
