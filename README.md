@@ -265,20 +265,12 @@ pass it to `verify.py --text` or re-export it for Prolog.**_
 
 ## Data and license
 
-**Quran text:** Tanzil Quran Text, Simple Clean, Version 1.1, Hafs numbering,
-114 suras, 6,236 numbered verses.
+**Quran text:** [Tanzil Quran Text, Simple Clean, Version 1.1, Hafs numbering](https://tanzil.net/pub/download/index.php?quranType=simple-clean&outType=txt&agree=true),
+114 suras, 6,236 numbered verses (745k uncompressed, 187k gzipped, CC BY 3.0).
 
-| Item                   | Value                                                                                                                                |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Source                 | <https://tanzil.net/pub/download/index.php?quranType=simple-clean&outType=txt&agree=true>                                            |
-| Uncompressed size      | 745,035 bytes                                                                                                                        |
-| Gzipped size           | 187,630 bytes                                                                                                                        |
-| SHA-256 (uncompressed) | `2559f385c725bfd8bab095d2bf08395b74bc5bacaa0c3825eaf159ae018027af`                                                                   |
-| SHA-256 (gzipped)      | `20add592e3f36034d191866ce9538d6a4c5176cece03df209f032e2c5f8c17cf`                                                                   |
-| License                | CC BY 3.0; the Tanzil copyright block is retained in the gzipped text                                                                |
-| Metadata               | `data/suras.tsv`, derived from Tanzil's `quran-data.xml`; SHA-256 `2cf77d164b0710386479c17d3b4072848f6c2a43c40493eb3e32fa6adbf9b8cc` |
+`data/suras.tsv` derived from Tanzil's `quran-data.xml`; SHA-256 `2cf77d164b0710386479c17d3b4072848f6c2a43c40493eb3e32fa6adbf9b8cc`
 
-To refetch and verify the source:
+Refetch and verify the source:
 
 ```sh
 sh data/fetch.sh
