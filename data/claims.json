@@ -62,7 +62,7 @@
       "scope": { "kind": "quran" },
       "metric": { "kind": "gap_sum" },
       "target": 342,
-      "source": "Sura numbers 9–27 sum to 342 = 19×18"
+      "source": "Sura numbers 9-27 sum to 342 = 19×18"
     },
     {
       "id": "sura96_verses",
@@ -86,7 +86,7 @@
       "scope": { "kind": "verses", "sura": 96, "from": 1, "to": 5 },
       "metric": { "kind": "words" },
       "target": 19,
-      "source": "96:1–5 has 19 words"
+      "source": "96:1-5 has 19 words"
     },
     {
       "id": "first_rev_letters",
@@ -94,7 +94,7 @@
       "scope": { "kind": "verses", "sura": 96, "from": 1, "to": 5 },
       "metric": { "kind": "letters" },
       "target": 76,
-      "source": "96:1–5 has 76 letters"
+      "source": "96:1-5 has 76 letters"
     },
     {
       "id": "sura110_words",

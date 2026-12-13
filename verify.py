@@ -175,7 +175,7 @@ class Row:
 
 
 def verdict(ok: bool | None) -> str:
-    return "PASS" if ok is True else "FAIL" if ok is False else "—"
+    return "PASS" if ok is True else "FAIL" if ok is False else "-"
 
 
 def scope_text(c: Corpus, scope: dict, opening: bool = False) -> str:
