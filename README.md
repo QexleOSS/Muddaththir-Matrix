@@ -26,9 +26,6 @@ about the text.
 | **Theory A: Preserved Miracle**               | Code 19 is a miracle embedded in the Quran. The Quran is preserved intact per 15:9.                            | Part of revelation.                                  | The structural core holds without deleting anything.                                | The structural core holds on the intact 6,236-verse text. Several whole-Quran word counts depend on the edition.      |
 | **Theory B: Messenger and Tamper Seal**       | Rashad Khalifa is a messenger. Code 19 is a mathematical seal that detects human additions.                    | Human additions. The preserved text is 6,234 verses. | Rahim = 114 only after 9:128 is removed. Whole-Quran totals work on the 6,234 text. | Rahim = 114 after 9:128 is removed. Allah = 2,698 does not reproduce on Tanzil; it needs the exact edition and rule.  |
 
-The two code-19 readings agree on the structural core and divide at 9:128-129.
-The traditional and secular readings are the main non-code-19 frameworks.
-
 ---
 
 ## The anchor verses
