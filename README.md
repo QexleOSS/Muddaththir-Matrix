@@ -1,16 +1,19 @@
-# Muddaththir Matrix
+<p align="center"><img src="https://i.imageupload.app/f98f6b334b299c985923.svg" width="104" alt="Muddaththir Matrix logo"></p>
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Prolog](https://img.shields.io/badge/Prolog-SWI--Prolog-9C2A2A)
+![Perl](https://img.shields.io/badge/Perl-5-394D54?logo=perl&logoColor=white)
+![Verilog](https://img.shields.io/badge/Verilog-2012-0B5CAD)
+![Lean](https://img.shields.io/badge/Lean-4-1C1C1C)
 ![Claims](https://img.shields.io/badge/claims-32-6A4C93)
 
-<p align="center"><img src="https://i.imageupload.app/f98f6b334b299c985923.svg" width="104" alt="Muddaththir Matrix logo"></p>
+# Muddaththir Matrix
 
 A reproducible check of the Quran code/Code 19 claims popularized by biochemist Rashad Khalifa in the 1970s. The structural pattern is measured on the text. The contested counts appear with the exact convention that produces them. You can rerun the whole thing from the corpus.
 
 <p align="center"><img src="https://i.imageupload.app/aa13be0cd53b21d476cd.gif" alt="Interactive claim matrix demo" width="820"></p>
 
-## Four readings
+## 4 readings
 
 The number 19 in 74:30 ("Over it are nineteen", "We have only made their number 19 as a trial for those who disbelieve so that those who were given the Book will be convinced and those who have believed will increase in faith, and those who were given the Book and the believers will not mistrust, and that those in whose hearts is disease, and the disbelievers, will say "What does God intend with this example?"") has four main readings. The first two are interpretive
 frameworks. The last two are code-19 positions that make falsifiable predictions
@@ -199,73 +202,35 @@ make check
 
 `make check` runs the whole pipeline:
 
-- `perl export.pl`: writes `quran.pl` and `claims.pl`
+- `perl export.pl`: sole default corpus parser; writes `quran.pl`,
+  `claims.pl`, and `data/verses.json` (Python reads this by default.
+  `verify.py --text` parses alternate editions from raw text.)
 - `python3 verify.py` and the test suite
 - `swipl` report and `data/matrix.json`
 - `python3 sync_matrix.py` and an HTML freshness check
+- `iverilog`/`vvp` hardware simulation of the 19-counter (`hardware/run.sh`)
+- `lean proof/Proof.lean`: kernel proof (`decide`) of the counting function
+
+The Verilog simulation and Lean proof gate four structural letter claims
+(`basmala_letters`, `qaf_50`, `qaf_42`, `sura110_first_letters`) listed in
+`gated_claims` in `verify.py`. Word and initials metrics need token/set
+logic a letter counter cannot express. The remaining letter targets fail
+on Tanzil; Python reports those claims and Prolog searches the conventions.
+
+`make check` needs `perl`, `python3`, `swipl`, `iverilog`, and `lean` (via
+elan, per `lean-toolchain`) on your PATH.
 
 Other targets:
 
 ```sh
 make html       # rebuild index.html only
-make hardware   # Verilog + Lean
+make hardware   # Verilog + Lean only
 make fetch      # curl + SHA-256 + gzip
 ```
 
 `python3 verify.py --strict` exits 1 if any checked claim fails, for CI use.
-`export.pl` writes `quran.pl` and `claims.pl`. Both are generated, not source.
-
----
-
-## Hardware and proof
-
-These are exhibits. The core claim matrix stays in Prolog. Python and Perl do
-the data work. Run both with
-`nix-shell -p gnumake --run "make hardware"`.
-
-### Verilog: a hardware 19-counter
-
-`hardware/counter.v` counts either every valid letter or one 16-bit code.
-`hardware/tb_counter.v` streams a ROM generated from the corpus.
-
-Scope:
-
-- Basmala: 19 letters.
-- Sura 50: 57 Qaf.
-- Sura 42: 57 Qaf.
-
-Expected:
-
-```
-basmala: count=19 expect=19
-PASS
-sura50_qaf: count=57 expect=57
-PASS
-sura42_qaf: count=57 expect=57
-PASS
-```
-
-`hardware/gen_rom.py` writes 16-bit Unicode code points from the normalized
-corpus.
-
-### Lean 4 (proof of the counting function)
-
-`proof/gen_lean.py` writes `proof/Proof.lean` with the basmala and Sura 42/50
-letter lists. It defines a `count` function and proves:
-
-- `count (fun _ => true) basmala = 19`
-- `count (fun c => c == 'ق') sura50 = 57`
-- `count (fun c => c == 'ق') sura42 = 57`
-
-Run:
-
-```sh
-python3 proof/gen_lean.py
-lean proof/Proof.lean
-```
-
-The `#eval` prints `57`. The proof covers the counting function and the encoded
-lists. It does not cover the manuscript, the edition, or theological claims.
+`export.pl` writes `quran.pl`, `claims.pl`, and `data/verses.json`. All are
+generated, not source.
 
 ---
 
@@ -292,9 +257,9 @@ pass it to `verify.py --text` or re-export it for Prolog.**_
 
 ---
 
-## Screenshots
+## Star history
 
-<p align="center"><img src="https://i.imageupload.app/700d03d2818a384ae5b4.png" alt="Muddaththir Matrix collation sheet" width="820"></p>
+[![Star History Chart](https://api.star-history.com/svg?repos=QexleOSS/muddaththir-matrix&type=Date)](https://www.star-history.com/#QexleOSS/muddaththir-matrix&Date)
 
 ---
 
